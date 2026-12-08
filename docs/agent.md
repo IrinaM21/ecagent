@@ -44,35 +44,64 @@ One turn: (1) student request, (2) memory update (compactor), (3) retriever, (4)
 - (`agent/scheduler.py`): Generates candidate schedules, checks them against hard constraints. The final selection (`agent/recommender.py`) is returned to the main agent (`agent/agent.py`) for validation and user approval.
 
 ### Pipeline
-Supervisor loop [2]: for each student message, memory resolves contradictions and manages context, then the router (`agent/agent.py`) picks the next action from the task + results so far + user input (retriever, recommender, scheduler, calendar, or reply to the student). The router doesn't see the student's profile; the retriever's description tells it the retriever already uses the student's interests and schedule from memory, so a request that names no interest still leads to a search (see `docs/design-decisions.md`). Subagents return their results to the agent. Each turn ends with a reply, checked against the activity data. Plans are only added to the calendar after the student approves them.
+Supervisor loop [2]: for each student message, memory resolves contradictions and manages context, then the router (`agent/agent.py`) picks the next action from the task + results so far + user input (retriever, recommender, scheduler, calendar, or reply to the student). The router sees the student's `state` note, so a request that names no interest still leads to a search (see `docs/design-decisions.md`). Subagents return their results to the agent. Each turn ends with a reply, checked by the verifier (grounded in the data, fits the student's likes and constraints, fits the schedule, does what was asked). A rejected reply goes back to the router once. Plans are only added to the calendar after the student approves them.
 
 ## Experimental Setup
 
 1. `eval/profiles/simulated-profiles.json` --> load simulated student `profiles` with preferences, interests, + hard (scheduling) constraints
-2. `eval/benchmark-tasks.json` --> load `tasks`; `eval/fixtures/<task>.json` --> load each task's fixture (a small synthetic events/clubs database + an answer key saying which activities are correct for each profile, written before any run and frozen)
+2. `eval/benchmark-tasks.json` --> load `tasks`, `eval/fixtures/<task>.json` --> load each task's fixture (a small synthetic events/clubs database + an answer key saying which activities are correct for each profile, written before any run and frozen)
 3. Load: `full_agent` (our design), `no_compact` (`full_agent` with naive truncation in place of `agent/compactor.py`), `single_pass` (`full_agent` - `agent/compactor.py` - `agent/memory.py` - `agent/retriever.py` - `agent/scheduler.py` + manually input user preferences, constraints + event catalog in the prompt + web search tools, one model call per turn). Web search is off for every agent in the eval (see `docs/design-decisions.md`)
 4. Pre-compute the cross product (`profiles` x `tasks`), limited to each task's profiles --> 36 evaluative instance pairs.
 5. For each agent/ablation: (1) randomly select an instance (2) run it for 3 trials 
-6. Score results: (1) pass^3 (auto in loop: picks checked against the fixture's answer key + hard constraints; the reply text checks are labeled manually, blind; required actions are a separate `full_agent` score, not compared to baselines), (2) manually grade subjective quality from 1 to 5
-7. Report results (`eval/results/results.json`): Overall pass/fail (`pass_overall=True` if average pass^3 per instance is at least 10 percentage points higher than both baselines', mean per-trial quality scores >= 4, with standard deviation <= 0.5; else, `False`) + pass^3 and quality score for each instance/trial
+6. Score results: (1) pass^3 (auto in loop: picks checked against the fixture's answer key + hard constraints. The reply text checks are labeled manually, blind. Required actions are a separate `full_agent` score, not compared to baselines), (2) manually grade subjective quality from 1 to 5
+7. Report results (`eval/results/results.json`): Overall pass/fail (`pass_overall=True` if average pass^3 per instance is at least 10 percentage points higher than both baselines', mean per-trial quality scores >= 4, with standard deviation <= 0.5, else `False`) + pass^3 and quality score for each instance/trial
 
 ## Results
 
 ### Pipeline check (`docs/pipeline-check.md`, `eval/results/pipeline-check.json`)
-One trial per agent/ablation per eval_instance (36 x 3 = 108 trials per batch), automatic checks only (no manual grading), not the full eval. Pass = all automatic checks pass; empty = no activity picked (fails once manually graded).
+One trial per agent/ablation per eval_instance (36 x 3 = 108 trials per batch), automatic checks only (no manual grading), not the full eval. Pass = all automatic checks pass. Empty = no activity picked (fails once manually graded).
 
 | Batch | `full_agent` pass / empty | `no_compact` pass / empty | `single_pass` pass / empty | Cost (`full_agent`) |
 |---|---|---|---|---|
 | 1. Original router | 19/36 / 14 | 17/36 / 14 | 18/36 / 3 | $3.22 |
-| 2. Student state passed to the router | 32/36 / 0 | 21/36 / 0 | 17/36 / 4 | $4.72 |
-| 3. Retriever description instead (current) | 29/36 / 0 | 21/36 / 0 | 19/36 / 2 | $3.86 |
+| 2. Student state passed to the router (current router) | 32/36 / 0 | 21/36 / 0 | 17/36 / 4 | $4.72 |
+| 3. Retriever description instead | 29/36 / 0 | 21/36 / 0 | 19/36 / 2 | $3.86 |
+| 4. Batch 2's router + retrieve-before-replying check | 31/36 / 0 | 23/36 / 0 | 21/36 / 2 | $4.45 |
+| 5. Batch 3's router + retrieve-before-replying check | 29/36 / 0 | 21/36 / 0 | 24/36 / 1 | $4.01 |
 
 Batch 3's last 4 `single_pass` trials first failed on the API account's credit limit (not the agent) and were rerun into the same batch (`eval/rerun_errors.py`).
 
 - Batch 1: on requests that name no interest, the router replied before any search, so `full_agent` and `no_compact` picked nothing in 14 instances each and said their activity list was empty
-- Batches 2-3 fixed this (no empty instances). Batch 3 does it with a router description instead of the student's state, at 32% fewer `full_agent` input tokens than batch 2; `full_agent` passed 29/36 in batch 3 and 32/36 in batch 2 (one trial per instance)
+- Batches 2-3 fixed this (no empty instances). Batch 3 does it with a router description instead of the student's state, at 32% fewer `full_agent` input tokens than batch 2. `full_agent` passed 29/36 in batch 3 and 32/36 in batch 2 (one trial per instance)
+- Batch 4 (2026-12-07) returned to batch 2's router for its better results and added the code check. Same fixtures, profiles, tasks, model, date and seed as batches 2-3, history limit = the model's context window (the eval's 1,500-token cap was off for this batch). No empty `full_agent`/`no_compact` instances, as in batches 2-3. The code check never had to run the retriever (the router always retrieved first)
+- Batch 5 (2026-12-07): batch 3's router (description, no state) + the same check, same setup as batch 4. No empty instances either, and the check never fired again, so it is now commented out (the active code is batch 2's router). `full_agent` 29/36 vs. 31/36 in batch 4 at 10% lower cost (571k vs. 731k input tokens): with the state, `full_agent` passed 32 and 31 (batches 2, 4), without it 29 and 29 (batches 3, 5)
+- Batch 2 vs. 4 differences are nondeterminism: the code path is the same (the check only ran when the router was about to reply, always answered "no", and changed nothing). The one `full_agent` difference, P2 `resolve-conflicting`, passed in 2 of its 7 runs so far, under both routers
 - `full_agent` required actions (calendar, registration): 22/22 in batch 3
-- All batches: `full_agent` and `no_compact` sometimes register the student without being asked (13-17 trials per batch)
+- `full_agent` required actions: 21/22 in batches 4 and 5
+- All batches: `full_agent` and `no_compact` sometimes register the student without being asked (13-17 trials per agent per batch, 32 and 33 of 72 `full_agent` + `no_compact` trials in batches 4 and 5)
+
+### 3-trial runs (`eval/results/results.json`, `eval/results/fix-*.json`)
+3 trials per agent/ablation per eval_instance (324 trials per run), automatic checks only (manual grading not done yet). pass^3 = instances where all 3 trials pass, trials = trials that pass. Same fixtures, profiles, tasks, model, date and seed as the pipeline check, and batch 2's router (student state). Cost = `full_agent` at $3 / $15 per million input / output tokens.
+
+| Run | History limit | `full_agent` pass^3 / trials | `no_compact` pass^3 / trials | `single_pass` pass^3 / trials | Cost (`full_agent`) |
+|---|---|---|---|---|---|
+| A. Batch 4 setup | context window | 29/36 / 92/108 | 20/36 / 66/108 | 15/36 / 67/108 | $13.19 |
+| B. A + history limit | 1,500 | 27/36 / 89/108 | 20/36 / 65/108 | 16/36 / 68/108 | $13.39 |
+| C. B + verifier | 1,500 | 30/36 / 96/108 | 23/36 / 74/108 | 18/36 / 68/108 | $18.02 |
+| C2. C + verifier context | 1,500 | 29/36 / 95/108 | 21/36 / 72/108 | 16/36 / 65/108 | $20.45 |
+| A + register only when asked | context window | 28/36 / 93/108 | 21/36 / 69/108 | 13/36 / 61/108 | $13.01 |
+| A + no false "no data" claims | context window | 29/36 / 92/108 | 20/36 / 66/108 | 17/36 / 68/108 | $13.16 |
+| A + response check without activities | context window | 30/36 / 95/108 | 21/36 / 69/108 | 14/36 / 60/108 | $13.45 |
+
+- **Run-to-run variation**: `single_pass` runs the same code in every row (it has no history limit, verifier or fixes) and still ranges 13-18 pass^3 and 60-68 trials, so differences of that size are noise. Within run A, `full_agent` passed 32 instances at least once but 29 in all 3 trials
+- **No empty instances** for `full_agent` or `no_compact` in any run (`single_pass`: 2-6 trials)
+- **History limit (A --> B)**: compaction now runs, but only for P5 (~3k tokens of history, P1-P4 stay under 1,500): `full_agent` compacted once per P5 trial at load, `no_compact` truncated 64 times. Summarizing kept almost everything: `full_agent` passed 18/21 P5 trials with compaction vs. 19/21 without. `no_compact` stays weak on the profiles whose facts change (P4 1/21, P5 6/21 vs. 21-22/24 on P2, P3)
+- **Verifier (B --> C)**: both agents gained 3 pass^3 instances and lost none (`full_agent`: P1 `multiple-schedule`, P3 `resolve-conflicting`, P3 `match-interest`). `full_agent` passed all 24 P3 trials (20/24 before), `club_or_fitting_event` failures 11 --> 5, required actions 64/66 (62/66). Cost +35% (`no_compact` +68%). But it rejected 86% of `full_agent`'s replies (90% `no_compact`, failures: grounded 457, request 342, interests 12), so 199 trials replanned: much of the gain is the second attempt. Many rejections were false, from missing context: `request` only saw "Yes, please add it" on approval turns, and `grounded` didn't see the student's state (flagged "you dropped ECON 102", "before your rehearsal"), plus date-format nitpicks. Real catches: schedule claims for unchecked activities, "I'll add it now" + "Shall I add it?", unrequested registration. Run C2 (verifier with context, `docs/design-decisions.md`) measures the fix
+- **Verifier context (C --> C2)**: same results within run-to-run variation (`full_agent` 29/36, 95/108. Gained P5 `match-interest`, lost P1 `multiple-schedule` and P3 `match-interest`. P5 20/21 trials vs. 17/21), at +13% `full_agent` cost (the state goes into two checks per draft). Rejections only fell from 86% to 79% (`full_agent`) and 90% to 85% (`no_compact`). Of 510 rejected drafts: 94 were `request` failures for asking approval before adding to the calendar (the check doesn't know the agent always asks first), and 69 had a check whose answer couldn't be parsed (counts as a failure: 48 `grounded`, 27 `request`, and 31 drafts were rejected only for that). Remaining catches include real ones (a made-up "home every weekend" rule, "the only robotics activity this week" when the retriever found 5)
+- **Register only when asked**: unrequested registrations 48 --> 0 (`full_agent`) and 46 --> 0 (`no_compact`), but `multi-step` (the only task that asks) registered in 11/15 and 12/15 trials (15/15 before): the yes/no check said "no" on all 6 P1 `multi-step` approvals and 1 P5 one. A reworded prompt (the approval only confirms the plan, it doesn't take back a request to register) answered all 22 eval request/approval pairs correctly (2 calls each). Not run as a 3-trial eval yet. Pass rates are unaffected (registration isn't a graded check). Not in the code yet
+- **No false "no data" claims**: no measurable effect, nothing left to fix (0 empty instances and no false "nothing found" replies in run A). Not in the code
+- **Response check without activities**: best of the three fixes (`full_agent` 30/36, 95/108, `hard_constraints` failures 5 --> 2), within run-to-run variation, +2% cost. Covered in the code by the verifier, which checks every reply (run C)
+- The fixes ran as in-memory variants of the run A code, 3 at a time in parallel with run B. One run B trial hit a network error and was rerun with run B's code. Run C's first attempt hit the API credit limit after 3 trials, and the other 321 were rerun into the same batch
 
 ## Discussion
 

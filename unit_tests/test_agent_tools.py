@@ -18,8 +18,10 @@ def fake_llm(approve="YES"):
         prompt = messages[0]["content"] if messages and isinstance(messages[0]["content"], str) else ""
         if "Reply with only YES or NO" in prompt:
             return llm_text(approve)
-        if "Verify if the response" in prompt:
-            return llm_text('{"is_supported": true, "confidence": 1, "explanation": "ok"}')
+        if "Verify if the response" in prompt or "Compare the reply" in prompt:  # verifier: grounded, request
+            return llm_text('{"ok": true, "explanation": "ok"}')
+        if "For each activity, decide" in prompt:  # verifier: likes/dislikes
+            return llm_text('[{"n": 1, "verdict": "ok", "matches_likes": true, "reason": "ok"}]')
         return llm_text("Done! Here's what happened.")
     return call
 
@@ -93,7 +95,7 @@ class TestAgentTools(LoggedTest):
         summary = a.step_scheduler("redo my plan", data)
         self.assertIn("now conflicting", summary)
         self.assertEqual([e["id"] for e in data["replaces"]], ["sim-1"])
-        a.step_user("redo my plan", data, [summary])
+        a.keep_reply("redo my plan", data, a.step_user("redo my plan", data, [summary]))  # draft, then keep
         self.assertEqual(a.m.read_note("replaces")[0]["id"], "sim-1")
         out = a.step_calendar("yes", {})
         self.assertEqual([e["title"] for e in a.calendar.get_events()], ["Resume Workshop"])

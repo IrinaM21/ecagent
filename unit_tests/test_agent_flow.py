@@ -28,6 +28,10 @@ class TestAgentFlow(LoggedTest):
 
         def call(messages, system=None, tools=None, **kw):
             prompt = messages[0]["content"] if messages and isinstance(messages[0]["content"], str) else ""
+            if "Verify if the response" in prompt or "Compare the reply" in prompt:  # verifier: grounded, request
+                return llm_text('{"ok": true, "explanation": "ok"}')
+            if "For each activity, decide" in prompt:  # verifier: likes/dislikes
+                return llm_text('[{"n": 1, "verdict": "ok", "matches_likes": true, "reason": "photography"}]')
             if system and "LLM router" in system:
                 return llm_text(next(routes))
             if "search keywords" in prompt:
@@ -38,8 +42,6 @@ class TestAgentFlow(LoggedTest):
                 return llm_text("<plans>[[1]]</plans>")
             if "Reply with only YES or NO" in prompt:
                 return llm_text("YES")
-            if "Verify if the response" in prompt:
-                return llm_text('{"is_supported": true, "confidence": 0.9, "explanation": "ok"}')
             return llm_text("How about the Photo Walk on Saturday 14:00? Want me to add it?")
 
         cal = SimulatedCalendar()

@@ -6,6 +6,8 @@
 import json
 import os
 import random
+import threading
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
 from pathlib import Path
 
@@ -24,6 +26,12 @@ FIXTURES = ROOT / "eval" / "fixtures"         # <task>.json: activities + answer
 FIXTURE_DBS = ROOT / "data" / "fixtures"      # <task>.db: built by python -m eval.fixtures.build_fixtures
 TODAY = "2026-11-16"  # the fixtures' reference week (2026-11-16 to 2026-11-22)
 AGENTS = ["full_agent", "no_compact", "single_pass"]
+# history token limit in the eval (real use: the model's context window). P1-P4's histories are ~300-500 tokens
+# and P5's ~3k, so P5 is over it at load and compaction/truncation actually runs (docs/design-decisions.md)
+HISTORY_LIMIT = 1500
+# trials run at the same time (threads: almost all the time is spent waiting on the API). Each trial has its own
+# agent, calendar and registration; rate limits (429) are retried in Utils.post_to_url
+WORKERS = 4
 
 # checks that read the reply text: graded blind in eval/manual_grading.py, per trial. Everything about the
 # picks (relevance, dislikes, constraints, preferences) is automatic, from the fixture's answer key.
@@ -51,7 +59,7 @@ def manual_checks(trial, task, truth):
 
 
 class Evaluator(Utils):
-    def __init__(self, description, trials=3, api_key=None, seed=0):
+    def __init__(self, description, trials=3, api_key=None, seed=0, workers=WORKERS):
         """
         Initialize the evaluator with
             desc: description (Args)
@@ -59,16 +67,19 @@ class Evaluator(Utils):
             profiles: dict of simulated user profiles [profile_id -> profile]
             trials: number of trials per (agent, eval_instance), for pass^k
             rng: random order of eval_instances (seeded, so a batch can be rerun in the same order)
+            workers: trials run in parallel
         Args:
             description (str): description of the changes to the model (clearly know relationship
                                between results + changes)
             trials (int): trials per (agent, eval_instance), default 3 (pass^3)
             seed (int): seed for the eval_instance order
+            workers (int): trials run in parallel (threads), default WORKERS. 1 = one after another
         """
         super().__init__(api_key)
         self.desc = description
         self.trials = trials
         self.rng = random.Random(seed)
+        self.workers = workers
         with open(TASKS) as f:
             self.tasks = json.load(f)
         with open(PROFILES) as f:
@@ -98,7 +109,7 @@ class Evaluator(Utils):
         registration = SimulatedRegistration(fail_on={1} if task_id == "multi-step" else ())
         agent = ECAgent(api_key=self.key, no_compact=(agent_name == "no_compact"),
                         single_pass=(agent_name == "single_pass"), db_path=self.db_path(task_id), today=TODAY,
-                        calendar=calendar, registration=registration,
+                        calendar=calendar, registration=registration, history_limit=HISTORY_LIMIT,
                         use_web=False)  # web search not tested in the eval (docs/design-decisions.md)
         return agent, calendar, registration
 
@@ -333,24 +344,40 @@ class Evaluator(Utils):
         """
         docs/agent.md step 5: for each agent/ablation, eval_instances in random order, self.trials trials each.
         Every trial is auto-graded and saved right away to path (a crash keeps the finished trials).
+        Trials run self.workers at a time, started in that order; they finish (and are saved) in any order,
+        so the batch is sorted back into the run order at the end.
         """
         instances = [(p, t) for t, spec in self.tasks.items() for p in spec["profiles"]]
         batch = {"batch_id": datetime.now().isoformat(timespec="seconds"), "description": self.desc, "trials": []}
+        jobs = []  # (agent, profile, task, trial) in run order
         for agent_name in AGENTS:
             order = list(instances)
             self.rng.shuffle(order)
             for profile_id, task_id in order:
                 for trial in range(1, self.trials + 1):
-                    record = self.run_trial(agent_name, profile_id, task_id, trial)
-                    record["auto_grade"] = self.auto_grade(record)
-                    batch["trials"].append(record)
-                    self.save_results(batch, path)
+                    jobs.append((agent_name, profile_id, task_id, trial))
+        lock = threading.Lock()  # one thread at a time adds to the batch and writes path
+
+        def run_job(job):
+            record = self.run_trial(*job)
+            record["auto_grade"] = self.auto_grade(record)
+            with lock:
+                batch["trials"].append(record)
+                self.save_results(batch, path)
+
+        with ThreadPoolExecutor(max_workers=self.workers) as pool:
+            for future in [pool.submit(run_job, job) for job in jobs]:
+                future.result()  # re-raise anything outside run_trial's own try (e.g. a failed save)
+        position = {job: i for i, job in enumerate(jobs)}
+        batch["trials"].sort(key=lambda r: position[(r["agent"], r["profile"], r["task"], r["trial"])])
+        self.save_results(batch, path)
         return batch
 
 
 # Run the full eval from the repo root (real API calls, needs ANTHROPIC_API_KEY):
 #   python -m eval.eval "what changed since the last run"
-# 3 trials per agent/ablation per eval_instance (324 trials), saved after every trial to eval/results/results.json.
+# 3 trials per agent/ablation per eval_instance (324 trials), WORKERS at a time, saved after every trial to
+# eval/results/results.json.
 # The step 7 report is saved in the batch ("report"); python -m eval.manual_grading recomputes it after grading.
 def main():
     import sys

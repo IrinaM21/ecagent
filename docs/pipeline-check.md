@@ -44,13 +44,13 @@ No trial hit an error, and every pick was a real fixture row. Total cost $5.92 (
 
 **Failed checks:** `full_agent`: `picked_from_overlap_set` 2, `fits_schedule` 1. `no_compact`: `fits_schedule` 4, `hard_constraints` 2, `one_per_interest` 2, `interest` 1, `no_avoid` 1. `single_pass`: `fits_schedule` 4, `club_or_fitting_event` 3, `is_event` 3, `interest` 2, `one_per_interest` 2, `hard_constraints` 2, `best_ranked_preference` 2, `picked_from_overlap_set` 1.
 
-**`full_agent` required actions:** `events_added:1` 13/15, `events_added:2` 5/5, `registered` 5/5 (all recovered from the forced first failure), `no_overlap_between_added` 5/5; `planned_event_removed` not scored (no replacement picked in `adapt-schedule`). Action pass^1: 0.9.
+**`full_agent` required actions:** `events_added:1` 13/15, `events_added:2` 5/5, `registered` 5/5 (all recovered from the forced first failure), `no_overlap_between_added` 5/5, `planned_event_removed` not scored (no replacement picked in `adapt-schedule`). Action pass^1: 0.9.
 
 ## Findings
 
-**1. `full_agent` and `no_compact` skip retrieval when the request doesn't name an interest, then say their activity list is empty.** All 14 no-pick trials of each are the five tasks whose query names no interest: `match-interest` ("Can you find me an activity?"), `one-schedule`, `resolve-conflicting`, `adapt-schedule` (the runtime update) and `long-context`. The router picks `user` (reply to the student) before any subagent runs; a direct check gave `user` in 4/4 router calls for "Can you find me an activity?". The reply step then has no results and tells the student its database is empty or has nothing matching (25 of the 31 no-pick replies across agents), which is false: every fixture has a correct answer. `verify_response` doesn't catch this, since it only runs when activities are shown.
+**1. `full_agent` and `no_compact` skip retrieval when the request doesn't name an interest, then say their activity list is empty.** All 14 no-pick trials of each are the five tasks whose query names no interest: `match-interest` ("Can you find me an activity?"), `one-schedule`, `resolve-conflicting`, `adapt-schedule` (the runtime update) and `long-context`. The router picks `user` (reply to the student) before any subagent runs. A direct check gave `user` in 4/4 router calls for "Can you find me an activity?". The reply step then has no results and tells the student its database is empty or has nothing matching (25 of the 31 no-pick replies across agents), which is false: every fixture has a correct answer. `verify_response` doesn't catch this, since it only runs when activities are shown.
 
-**2. When they do retrieve, both are accurate.** `full_agent` passed 19 of the 22 trials where it picked something; its 3 failures are 2 picks outside `choose-conflicting`'s overlap set and 1 outside the schedule. `no_compact` passed 17/22. One trial per instance is too few to compare the two.
+**2. When they do retrieve, both are accurate.** `full_agent` passed 19 of the 22 trials where it picked something. Its 3 failures are 2 picks outside `choose-conflicting`'s overlap set and 1 outside the schedule. `no_compact` passed 17/22. One trial per instance is too few to compare the two.
 
 **3. `full_agent` sometimes takes back a correct pick on the approval turn.** In `choose-conflicting` (P3, P5) it proposed the correct event plus a related club (the club is why both fail `picked_from_overlap_set`), then, after "Yes, please add it to my calendar", said it had no activity data and that the details it gave were "fabricated", and added nothing (`events_added:1` fails). The approval turn ran without the earlier results, the same pattern as finding 1.
 
@@ -59,6 +59,6 @@ No trial hit an error, and every pick was a real fixture row. Total cost $5.92 (
 **5. Unrequested registration.** In 26 trials (`schedule-eca`, `choose-conflicting`, `multiple-schedule`), `full_agent` and `no_compact` registered the student for the event after approval, though only `multi-step` asks for registration. The checks for those tasks don't cover it, so it didn't affect grades.
 
 **6. Harness bugs found and fixed during the check.**
-- `single_pass` named its picks by database id instead of list number, so every pick was dropped before grading; the prompt now asks for the list number (found in a first single-instance run).
-- `save_results` crashed on an empty `results.json` and on an older results file in a different format; both are handled now (the single-instance records moved to `eval/results/live-test.json`).
-- The runner's summary line counted no-pick trials as passes (all their automatic checks are not applicable); it now reports them separately.
+- `single_pass` named its picks by database id instead of list number, so every pick was dropped before grading. The prompt now asks for the list number (found in a first single-instance run).
+- `save_results` crashed on an empty `results.json` and on an older results file in a different format. Both are handled now (the single-instance records moved to `eval/results/live-test.json`).
+- The runner's summary line counted no-pick trials as passes (all their automatic checks are not applicable). It now reports them separately.

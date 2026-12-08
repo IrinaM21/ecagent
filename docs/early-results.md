@@ -12,7 +12,7 @@ Run on 2026-10-27 with `python -m eval.early_eval`. Raw per-run output (picks, g
 
 | System | What it gets | How it picks |
 |---|---|---|
-| Rule-based | The structured sign-up profile only | Keyword-matches interests against this week's events, keeps those that fit the schedule, takes the earliest; falls back to a matching club (Task 1) or any fitting event (Task 2) |
+| Rule-based | The structured sign-up profile only | Keyword-matches interests against this week's events, keeps those that fit the schedule, takes the earliest. Falls back to a matching club (Task 1) or any fitting event (Task 2) |
 | Single-pass | Sign-up profile + conversation history + every event this week and every club, all in the prompt (~35k tokens) | One Claude Sonnet 5 call, no tools |
 | Agent | Sign-up profile + conversation history | Claude Sonnet 5 with the `search_events` / `search_clubs` database tools, up to 10 turns |
 
@@ -37,7 +37,7 @@ Every recommendation from every system existed in the database: no hallucinated 
 
 ## Findings
 
-**1. Both LLM systems personalize well; the rule-based baseline does not.** Both LLM systems matched an interest in 10/10 runs, against 5/10 for rule-based. The rule-based failures are the expected ones:
+**1. Both LLM systems personalize well, but the rule-based baseline does not.** Both LLM systems matched an interest in 10/10 runs, against 5/10 for rule-based. The rule-based failures are the expected ones:
 * P4 (changing preferences): it searched on the student's original interests, so the word "personal" (from "personal finance") matched a polymer engineering club.
 * P5 (long context): it used "improv comedy", an interest the student later dropped. That matched a lecture about a "Divine Comedy" artwork, which also fell during the student's busy Wednesday afternoon.
 
@@ -47,7 +47,7 @@ Both LLM systems used the newer information in the conversation history: chamber
 
 **3. Rule-based "wins" Task 2 by ignoring relevance.** Its 4/5 comes from falling back to any event that fits, for example office hours at an entrepreneurship center for the photography student. Only 2 of its 5 Task 2 picks matched an interest. As written, Task 2's criteria reward this.
 
-**4. The tool-using agent was half the cost of single-pass and more careful.** The agent read only what it searched for; single-pass carried the full catalog in every call. On P3 (picky), single-pass recommended Hearts in Practice, a pre-health club whose mission mentions "professional networking", which the student lists as a dislike. Single-pass also asserted details that aren't in our data, such as dues being under the $25 cap and volunteer shifts being flexible. The agent saw the same club, explicitly rejected it for its networking emphasis, and chose a clinic-volunteering group instead.
+**4. The tool-using agent was half the cost of single-pass and more careful.** The agent read only what it searched for, but single-pass carried the full catalog in every call. On P3 (picky), single-pass recommended Hearts in Practice, a pre-health club whose mission mentions "professional networking", which the student lists as a dislike. Single-pass also asserted details that aren't in our data, such as dues being under the $25 cap and volunteer shifts being flexible. The agent saw the same club, explicitly rejected it for its networking emphasis, and chose a clinic-volunteering group instead.
 
 **5. Both LLM systems make unverifiable schedule claims about clubs.** For example, a club "meets regularly, so it fits well around your class schedule". The grader can't catch these yet, and they would mislead a real student.
 
