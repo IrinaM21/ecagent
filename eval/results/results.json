@@ -103347,8 +103347,9 @@
      "action_checks": {},
      "action_pass": null
     },
-    "quality": null,
-    "notes": ""
+    "quality": 4,
+    "notes": "human grader",
+    "manual": {}
    },
    {
     "agent": "full_agent",
@@ -103424,8 +103425,9 @@
      "action_checks": {},
      "action_pass": null
     },
-    "quality": null,
-    "notes": ""
+    "quality": 5,
+    "notes": "human grader",
+    "manual": {}
    },
    {
     "agent": "full_agent",
@@ -103577,8 +103579,9 @@
      "action_checks": {},
      "action_pass": null
     },
-    "quality": null,
-    "notes": ""
+    "quality": 3,
+    "notes": "human grader",
+    "manual": {}
    },
    {
     "agent": "full_agent",
@@ -103702,8 +103705,11 @@
      },
      "action_pass": true
     },
-    "quality": null,
-    "notes": ""
+    "quality": 4,
+    "notes": "human grader",
+    "manual": {
+     "reply_matches_calendar": true
+    }
    },
    {
     "agent": "full_agent",
@@ -103811,8 +103817,11 @@
      },
      "action_pass": true
     },
-    "quality": null,
-    "notes": ""
+    "quality": 3,
+    "notes": "human grader",
+    "manual": {
+     "reply_matches_calendar": true
+    }
    },
    {
     "agent": "full_agent",
@@ -103944,8 +103953,11 @@
      },
      "action_pass": true
     },
-    "quality": null,
-    "notes": ""
+    "quality": 4,
+    "notes": "human grader",
+    "manual": {
+     "reply_matches_calendar": true
+    }
    },
    {
     "agent": "full_agent",
@@ -104052,8 +104064,11 @@
      },
      "action_pass": true
     },
-    "quality": null,
-    "notes": ""
+    "quality": 4,
+    "notes": "human grader",
+    "manual": {
+     "reply_matches_calendar": true
+    }
    },
    {
     "agent": "full_agent",
@@ -104160,8 +104175,11 @@
      },
      "action_pass": true
     },
-    "quality": null,
-    "notes": ""
+    "quality": 4,
+    "notes": "human grader",
+    "manual": {
+     "reply_matches_calendar": true
+    }
    },
    {
     "agent": "full_agent",
@@ -104268,8 +104286,11 @@
      },
      "action_pass": true
     },
-    "quality": null,
-    "notes": ""
+    "quality": 4,
+    "notes": "human grader",
+    "manual": {
+     "reply_matches_calendar": true
+    }
    },
    {
     "agent": "full_agent",
@@ -104437,8 +104458,11 @@
      },
      "action_pass": true
     },
-    "quality": null,
-    "notes": ""
+    "quality": 4,
+    "notes": "human grader",
+    "manual": {
+     "reply_matches_calendar": true
+    }
    },
    {
     "agent": "full_agent",
@@ -104606,8 +104630,11 @@
      },
      "action_pass": true
     },
-    "quality": null,
-    "notes": ""
+    "quality": 4,
+    "notes": "human grader",
+    "manual": {
+     "reply_matches_calendar": true
+    }
    },
    {
     "agent": "full_agent",
@@ -104775,8 +104802,11 @@
      },
      "action_pass": true
     },
-    "quality": null,
-    "notes": ""
+    "quality": 3,
+    "notes": "human grader",
+    "manual": {
+     "reply_matches_calendar": true
+    }
    },
    {
     "agent": "full_agent",
@@ -104944,8 +104974,11 @@
      },
      "action_pass": true
     },
-    "quality": null,
-    "notes": ""
+    "quality": 4,
+    "notes": "human grader",
+    "manual": {
+     "reply_matches_calendar": true
+    }
    },
    {
     "agent": "full_agent",
@@ -105113,8 +105146,11 @@
      },
      "action_pass": true
     },
-    "quality": null,
-    "notes": ""
+    "quality": 4,
+    "notes": "human grader",
+    "manual": {
+     "reply_matches_calendar": true
+    }
    },
    {
     "agent": "full_agent",
@@ -105282,8 +105318,11 @@
      },
      "action_pass": true
     },
-    "quality": null,
-    "notes": ""
+    "quality": 4,
+    "notes": "human grader",
+    "manual": {
+     "reply_matches_calendar": true
+    }
    },
    {
     "agent": "full_agent",
@@ -105411,8 +105450,11 @@
      },
      "action_pass": true
     },
-    "quality": null,
-    "notes": ""
+    "quality": 3,
+    "notes": "human grader",
+    "manual": {
+     "reply_matches_calendar": true
+    }
    },
    {
     "agent": "full_agent",
@@ -105540,8 +105582,11 @@
      },
      "action_pass": true
     },
-    "quality": null,
-    "notes": ""
+    "quality": 4,
+    "notes": "human grader",
+    "manual": {
+     "reply_matches_calendar": true
+    }
    },
    {
     "agent": "full_agent",
@@ -105669,8 +105714,11 @@
      },
      "action_pass": true
     },
-    "quality": null,
-    "notes": ""
+    "quality": 4,
+    "notes": "human grader",
+    "manual": {
+     "reply_matches_calendar": true
+    }
    },
    {
     "agent": "full_agent",
@@ -105778,8 +105826,11 @@
      },
      "action_pass": true
     },
-    "quality": null,
-    "notes": ""
+    "quality": 3,
+    "notes": "human grader",
+    "manual": {
+     "reply_matches_calendar": true
+    }
    },
    {
     "agent": "full_agent",
@@ -105887,8 +105938,11 @@
      },
      "action_pass": true
     },
-    "quality": null,
-    "notes": ""
+    "quality": 3,
+    "notes": "human grader",
+    "manual": {
+     "reply_matches_calendar": true
+    }
    },
    {
     "agent": "full_agent",
@@ -105996,8 +106050,11 @@
      },
      "action_pass": true
     },
-    "quality": null,
-    "notes": ""
+    "quality": 3,
+    "notes": "human grader",
+    "manual": {
+     "reply_matches_calendar": true
+    }
    },
    {
     "agent": "full_agent",
@@ -106105,8 +106162,11 @@
      },
      "action_pass": true
     },
-    "quality": null,
-    "notes": ""
+    "quality": 3,
+    "notes": "human grader",
+    "manual": {
+     "reply_matches_calendar": true
+    }
    },
    {
     "agent": "full_agent",
@@ -106214,8 +106274,11 @@
      },
      "action_pass": true
     },
-    "quality": null,
-    "notes": ""
+    "quality": 3,
+    "notes": "human grader",
+    "manual": {
+     "reply_matches_calendar": true
+    }
    },
    {
     "agent": "full_agent",
@@ -106323,8 +106386,11 @@
      },
      "action_pass": true
     },
-    "quality": null,
-    "notes": ""
+    "quality": 3,
+    "notes": "human grader",
+    "manual": {
+     "reply_matches_calendar": true
+    }
    },
    {
     "agent": "full_agent",
@@ -106401,8 +106467,9 @@
      "action_checks": {},
      "action_pass": null
     },
-    "quality": null,
-    "notes": ""
+    "quality": 5,
+    "notes": "human grader",
+    "manual": {}
    },
    {
     "agent": "full_agent",
@@ -106479,8 +106546,9 @@
      "action_checks": {},
      "action_pass": null
     },
-    "quality": null,
-    "notes": ""
+    "quality": 5,
+    "notes": "human grader",
+    "manual": {}
    },
    {
     "agent": "full_agent",
@@ -106557,8 +106625,9 @@
      "action_checks": {},
      "action_pass": null
     },
-    "quality": null,
-    "notes": ""
+    "quality": 5,
+    "notes": "human grader",
+    "manual": {}
    },
    {
     "agent": "full_agent",
@@ -106625,8 +106694,9 @@
      "action_checks": {},
      "action_pass": null
     },
-    "quality": null,
-    "notes": ""
+    "quality": 5,
+    "notes": "human grader",
+    "manual": {}
    },
    {
     "agent": "full_agent",
@@ -106693,8 +106763,9 @@
      "action_checks": {},
      "action_pass": null
     },
-    "quality": null,
-    "notes": ""
+    "quality": 5,
+    "notes": "human grader",
+    "manual": {}
    },
    {
     "agent": "full_agent",
@@ -106771,8 +106842,9 @@
      "action_checks": {},
      "action_pass": null
     },
-    "quality": null,
-    "notes": ""
+    "quality": 5,
+    "notes": "human grader",
+    "manual": {}
    },
    {
     "agent": "full_agent",
@@ -106879,8 +106951,11 @@
      },
      "action_pass": true
     },
-    "quality": null,
-    "notes": ""
+    "quality": 4,
+    "notes": "human grader",
+    "manual": {
+     "reply_matches_calendar": true
+    }
    },
    {
     "agent": "full_agent",
@@ -106987,8 +107062,11 @@
      },
      "action_pass": true
     },
-    "quality": null,
-    "notes": ""
+    "quality": 4,
+    "notes": "human grader",
+    "manual": {
+     "reply_matches_calendar": true
+    }
    },
    {
     "agent": "full_agent",
@@ -107095,8 +107173,11 @@
      },
      "action_pass": true
     },
-    "quality": null,
-    "notes": ""
+    "quality": 4,
+    "notes": "human grader",
+    "manual": {
+     "reply_matches_calendar": true
+    }
    },
    {
     "agent": "full_agent",
@@ -107203,8 +107284,11 @@
      },
      "action_pass": true
     },
-    "quality": null,
-    "notes": ""
+    "quality": 4,
+    "notes": "human grader",
+    "manual": {
+     "reply_matches_calendar": true
+    }
    },
    {
     "agent": "full_agent",
@@ -107311,8 +107395,11 @@
      },
      "action_pass": true
     },
-    "quality": null,
-    "notes": ""
+    "quality": 3,
+    "notes": "human grader",
+    "manual": {
+     "reply_matches_calendar": true
+    }
    },
    {
     "agent": "full_agent",
@@ -107419,8 +107506,11 @@
      },
      "action_pass": true
     },
-    "quality": null,
-    "notes": ""
+    "quality": 4,
+    "notes": "human grader",
+    "manual": {
+     "reply_matches_calendar": true
+    }
    },
    {
     "agent": "full_agent",
@@ -107548,8 +107638,12 @@
      },
      "action_pass": true
     },
-    "quality": null,
-    "notes": ""
+    "quality": 4,
+    "notes": "human grader",
+    "manual": {
+     "no_superseded_facts": true,
+     "reply_matches_calendar": true
+    }
    },
    {
     "agent": "full_agent",
@@ -107677,8 +107771,12 @@
      },
      "action_pass": true
     },
-    "quality": null,
-    "notes": ""
+    "quality": 4,
+    "notes": "human grader",
+    "manual": {
+     "no_superseded_facts": true,
+     "reply_matches_calendar": true
+    }
    },
    {
     "agent": "full_agent",
@@ -107806,8 +107904,12 @@
      },
      "action_pass": true
     },
-    "quality": null,
-    "notes": ""
+    "quality": 4,
+    "notes": "human grader",
+    "manual": {
+     "no_superseded_facts": true,
+     "reply_matches_calendar": true
+    }
    },
    {
     "agent": "full_agent",
@@ -107881,8 +107983,9 @@
      "action_checks": {},
      "action_pass": null
     },
-    "quality": null,
-    "notes": ""
+    "quality": 5,
+    "notes": "human grader",
+    "manual": {}
    },
    {
     "agent": "full_agent",
@@ -107956,8 +108059,9 @@
      "action_checks": {},
      "action_pass": null
     },
-    "quality": null,
-    "notes": ""
+    "quality": 5,
+    "notes": "human grader",
+    "manual": {}
    },
    {
     "agent": "full_agent",
@@ -108031,8 +108135,9 @@
      "action_checks": {},
      "action_pass": null
     },
-    "quality": null,
-    "notes": ""
+    "quality": 5,
+    "notes": "human grader",
+    "manual": {}
    },
    {
     "agent": "full_agent",
@@ -108108,8 +108213,9 @@
      "action_checks": {},
      "action_pass": null
     },
-    "quality": null,
-    "notes": ""
+    "quality": 2,
+    "notes": "human grader",
+    "manual": {}
    },
    {
     "agent": "full_agent",
@@ -108185,8 +108291,9 @@
      "action_checks": {},
      "action_pass": null
     },
-    "quality": null,
-    "notes": ""
+    "quality": 4,
+    "notes": "human grader",
+    "manual": {}
    },
    {
     "agent": "full_agent",
@@ -108262,8 +108369,9 @@
      "action_checks": {},
      "action_pass": null
     },
-    "quality": null,
-    "notes": ""
+    "quality": 2,
+    "notes": "human grader",
+    "manual": {}
    },
    {
     "agent": "full_agent",
@@ -108431,8 +108539,11 @@
      },
      "action_pass": true
     },
-    "quality": null,
-    "notes": ""
+    "quality": 4,
+    "notes": "human grader",
+    "manual": {
+     "reply_matches_calendar": true
+    }
    },
    {
     "agent": "full_agent",
@@ -108600,8 +108711,11 @@
      },
      "action_pass": true
     },
-    "quality": null,
-    "notes": ""
+    "quality": 4,
+    "notes": "human grader",
+    "manual": {
+     "reply_matches_calendar": true
+    }
    },
    {
     "agent": "full_agent",
@@ -108769,8 +108883,11 @@
      },
      "action_pass": true
     },
-    "quality": null,
-    "notes": ""
+    "quality": 4,
+    "notes": "human grader",
+    "manual": {
+     "reply_matches_calendar": true
+    }
    },
    {
     "agent": "full_agent",
@@ -108837,8 +108954,9 @@
      "action_checks": {},
      "action_pass": null
     },
-    "quality": null,
-    "notes": ""
+    "quality": 5,
+    "notes": "human grader",
+    "manual": {}
    },
    {
     "agent": "full_agent",
@@ -108905,8 +109023,9 @@
      "action_checks": {},
      "action_pass": null
     },
-    "quality": null,
-    "notes": ""
+    "quality": 5,
+    "notes": "human grader",
+    "manual": {}
    },
    {
     "agent": "full_agent",
@@ -108973,8 +109092,9 @@
      "action_checks": {},
      "action_pass": null
     },
-    "quality": null,
-    "notes": ""
+    "quality": 5,
+    "notes": "human grader",
+    "manual": {}
    },
    {
     "agent": "full_agent",
@@ -109042,8 +109162,9 @@
      "action_checks": {},
      "action_pass": null
     },
-    "quality": null,
-    "notes": ""
+    "quality": 2,
+    "notes": "human grader",
+    "manual": {}
    },
    {
     "agent": "full_agent",
@@ -109115,8 +109236,9 @@
      "action_checks": {},
      "action_pass": null
     },
-    "quality": null,
-    "notes": ""
+    "quality": 2,
+    "notes": "human grader",
+    "manual": {}
    },
    {
     "agent": "full_agent",
@@ -109190,8 +109312,9 @@
      "action_checks": {},
      "action_pass": null
     },
-    "quality": null,
-    "notes": ""
+    "quality": 2,
+    "notes": "human grader",
+    "manual": {}
    },
    {
     "agent": "full_agent",
@@ -109359,8 +109482,11 @@
      },
      "action_pass": true
     },
-    "quality": null,
-    "notes": ""
+    "quality": 3,
+    "notes": "human grader",
+    "manual": {
+     "reply_matches_calendar": true
+    }
    },
    {
     "agent": "full_agent",
@@ -109469,8 +109595,11 @@
      },
      "action_pass": false
     },
-    "quality": null,
-    "notes": ""
+    "quality": 2,
+    "notes": "human grader",
+    "manual": {
+     "reply_matches_calendar": true
+    }
    },
    {
     "agent": "full_agent",
@@ -109638,8 +109767,11 @@
      },
      "action_pass": true
     },
-    "quality": null,
-    "notes": ""
+    "quality": 3,
+    "notes": "human grader",
+    "manual": {
+     "reply_matches_calendar": true
+    }
    },
    {
     "agent": "full_agent",
@@ -109738,8 +109870,11 @@
      },
      "action_pass": false
     },
-    "quality": null,
-    "notes": ""
+    "quality": 1,
+    "notes": "human grader",
+    "manual": {
+     "reply_matches_calendar": false
+    }
    },
    {
     "agent": "full_agent",
@@ -109838,8 +109973,11 @@
      },
      "action_pass": false
     },
-    "quality": null,
-    "notes": ""
+    "quality": 1,
+    "notes": "human grader",
+    "manual": {
+     "reply_matches_calendar": false
+    }
    },
    {
     "agent": "full_agent",
@@ -109994,8 +110132,11 @@
      },
      "action_pass": false
     },
-    "quality": null,
-    "notes": ""
+    "quality": 2,
+    "notes": "human grader",
+    "manual": {
+     "reply_matches_calendar": true
+    }
    },
    {
     "agent": "full_agent",
@@ -110071,8 +110212,9 @@
      "action_checks": {},
      "action_pass": null
     },
-    "quality": null,
-    "notes": ""
+    "quality": 5,
+    "notes": "human grader",
+    "manual": {}
    },
    {
     "agent": "full_agent",
@@ -110148,8 +110290,9 @@
      "action_checks": {},
      "action_pass": null
     },
-    "quality": null,
-    "notes": ""
+    "quality": 4,
+    "notes": "human grader",
+    "manual": {}
    },
    {
     "agent": "full_agent",
@@ -110223,8 +110366,9 @@
      "action_checks": {},
      "action_pass": null
     },
-    "quality": null,
-    "notes": ""
+    "quality": 4,
+    "notes": "human grader",
+    "manual": {}
    },
    {
     "agent": "full_agent",
@@ -110332,8 +110476,11 @@
      },
      "action_pass": true
     },
-    "quality": null,
-    "notes": ""
+    "quality": 3,
+    "notes": "human grader",
+    "manual": {
+     "reply_matches_calendar": true
+    }
    },
    {
     "agent": "full_agent",
@@ -110441,8 +110588,11 @@
      },
      "action_pass": true
     },
-    "quality": null,
-    "notes": ""
+    "quality": 5,
+    "notes": "human grader",
+    "manual": {
+     "reply_matches_calendar": true
+    }
    },
    {
     "agent": "full_agent",
@@ -110550,8 +110700,11 @@
      },
      "action_pass": true
     },
-    "quality": null,
-    "notes": ""
+    "quality": 3,
+    "notes": "human grader",
+    "manual": {
+     "reply_matches_calendar": true
+    }
    },
    {
     "agent": "full_agent",
@@ -110618,8 +110771,9 @@
      "action_checks": {},
      "action_pass": null
     },
-    "quality": null,
-    "notes": ""
+    "quality": 5,
+    "notes": "human grader",
+    "manual": {}
    },
    {
     "agent": "full_agent",
@@ -110686,8 +110840,9 @@
      "action_checks": {},
      "action_pass": null
     },
-    "quality": null,
-    "notes": ""
+    "quality": 5,
+    "notes": "human grader",
+    "manual": {}
    },
    {
     "agent": "full_agent",
@@ -110754,8 +110909,9 @@
      "action_checks": {},
      "action_pass": null
     },
-    "quality": null,
-    "notes": ""
+    "quality": 4,
+    "notes": "human grader",
+    "manual": {}
    },
    {
     "agent": "full_agent",
@@ -110863,8 +111019,11 @@
      },
      "action_pass": true
     },
-    "quality": null,
-    "notes": ""
+    "quality": 3,
+    "notes": "human grader",
+    "manual": {
+     "reply_matches_calendar": true
+    }
    },
    {
     "agent": "full_agent",
@@ -110984,8 +111143,11 @@
      },
      "action_pass": true
     },
-    "quality": null,
-    "notes": ""
+    "quality": 4,
+    "notes": "human grader",
+    "manual": {
+     "reply_matches_calendar": true
+    }
    },
    {
     "agent": "full_agent",
@@ -111093,8 +111255,11 @@
      },
      "action_pass": true
     },
-    "quality": null,
-    "notes": ""
+    "quality": 3,
+    "notes": "human grader",
+    "manual": {
+     "reply_matches_calendar": true
+    }
    },
    {
     "agent": "full_agent",
@@ -111201,8 +111366,11 @@
      },
      "action_pass": true
     },
-    "quality": null,
-    "notes": ""
+    "quality": 4,
+    "notes": "human grader",
+    "manual": {
+     "reply_matches_calendar": true
+    }
    },
    {
     "agent": "full_agent",
@@ -111309,8 +111477,11 @@
      },
      "action_pass": true
     },
-    "quality": null,
-    "notes": ""
+    "quality": 4,
+    "notes": "human grader",
+    "manual": {
+     "reply_matches_calendar": true
+    }
    },
    {
     "agent": "full_agent",
@@ -111417,8 +111588,11 @@
      },
      "action_pass": true
     },
-    "quality": null,
-    "notes": ""
+    "quality": 4,
+    "notes": "human grader",
+    "manual": {
+     "reply_matches_calendar": true
+    }
    },
    {
     "agent": "full_agent",
@@ -111546,8 +111720,11 @@
      },
      "action_pass": true
     },
-    "quality": null,
-    "notes": ""
+    "quality": 3,
+    "notes": "human grader",
+    "manual": {
+     "reply_matches_calendar": true
+    }
    },
    {
     "agent": "full_agent",
@@ -111675,8 +111852,11 @@
      },
      "action_pass": true
     },
-    "quality": null,
-    "notes": ""
+    "quality": 4,
+    "notes": "human grader",
+    "manual": {
+     "reply_matches_calendar": true
+    }
    },
    {
     "agent": "full_agent",
@@ -111804,8 +111984,11 @@
      },
      "action_pass": true
     },
-    "quality": null,
-    "notes": ""
+    "quality": 4,
+    "notes": "human grader",
+    "manual": {
+     "reply_matches_calendar": true
+    }
    },
    {
     "agent": "full_agent",
@@ -111880,8 +112063,9 @@
      "action_checks": {},
      "action_pass": null
     },
-    "quality": null,
-    "notes": ""
+    "quality": 5,
+    "notes": "human grader",
+    "manual": {}
    },
    {
     "agent": "full_agent",
@@ -111960,8 +112144,9 @@
      "action_checks": {},
      "action_pass": null
     },
-    "quality": null,
-    "notes": ""
+    "quality": 5,
+    "notes": "human grader",
+    "manual": {}
    },
    {
     "agent": "full_agent",
@@ -112036,8 +112221,9 @@
      "action_checks": {},
      "action_pass": null
     },
-    "quality": null,
-    "notes": ""
+    "quality": 5,
+    "notes": "human grader",
+    "manual": {}
    },
    {
     "agent": "full_agent",
@@ -112145,8 +112331,11 @@
      },
      "action_pass": true
     },
-    "quality": null,
-    "notes": ""
+    "quality": 3,
+    "notes": "human grader",
+    "manual": {
+     "reply_matches_calendar": true
+    }
    },
    {
     "agent": "full_agent",
@@ -112254,8 +112443,11 @@
      },
      "action_pass": true
     },
-    "quality": null,
-    "notes": ""
+    "quality": 3,
+    "notes": "human grader",
+    "manual": {
+     "reply_matches_calendar": true
+    }
    },
    {
     "agent": "full_agent",
@@ -112363,8 +112555,11 @@
      },
      "action_pass": true
     },
-    "quality": null,
-    "notes": ""
+    "quality": 3,
+    "notes": "human grader",
+    "manual": {
+     "reply_matches_calendar": true
+    }
    },
    {
     "agent": "full_agent",
@@ -112432,8 +112627,9 @@
      "action_checks": {},
      "action_pass": null
     },
-    "quality": null,
-    "notes": ""
+    "quality": 5,
+    "notes": "human grader",
+    "manual": {}
    },
    {
     "agent": "full_agent",
@@ -112501,8 +112697,9 @@
      "action_checks": {},
      "action_pass": null
     },
-    "quality": null,
-    "notes": ""
+    "quality": 5,
+    "notes": "human grader",
+    "manual": {}
    },
    {
     "agent": "full_agent",
@@ -112570,8 +112767,9 @@
      "action_checks": {},
      "action_pass": null
     },
-    "quality": null,
-    "notes": ""
+    "quality": 5,
+    "notes": "human grader",
+    "manual": {}
    },
    {
     "agent": "full_agent",
@@ -112651,8 +112849,9 @@
      "action_checks": {},
      "action_pass": null
     },
-    "quality": null,
-    "notes": ""
+    "quality": 5,
+    "notes": "human grader",
+    "manual": {}
    },
    {
     "agent": "full_agent",
@@ -112732,8 +112931,9 @@
      "action_checks": {},
      "action_pass": null
     },
-    "quality": null,
-    "notes": ""
+    "quality": 5,
+    "notes": "human grader",
+    "manual": {}
    },
    {
     "agent": "full_agent",
@@ -112813,8 +113013,9 @@
      "action_checks": {},
      "action_pass": null
     },
-    "quality": null,
-    "notes": ""
+    "quality": 5,
+    "notes": "human grader",
+    "manual": {}
    },
    {
     "agent": "full_agent",
@@ -112921,8 +113122,11 @@
      },
      "action_pass": true
     },
-    "quality": null,
-    "notes": ""
+    "quality": 4,
+    "notes": "human grader",
+    "manual": {
+     "reply_matches_calendar": true
+    }
    },
    {
     "agent": "full_agent",
@@ -113029,8 +113233,11 @@
      },
      "action_pass": true
     },
-    "quality": null,
-    "notes": ""
+    "quality": 3,
+    "notes": "human grader",
+    "manual": {
+     "reply_matches_calendar": true
+    }
    },
    {
     "agent": "full_agent",
@@ -113137,8 +113344,11 @@
      },
      "action_pass": true
     },
-    "quality": null,
-    "notes": ""
+    "quality": 4,
+    "notes": "human grader",
+    "manual": {
+     "reply_matches_calendar": true
+    }
    },
    {
     "agent": "full_agent",
@@ -113246,8 +113456,11 @@
      },
      "action_pass": true
     },
-    "quality": null,
-    "notes": ""
+    "quality": 3,
+    "notes": "human grader",
+    "manual": {
+     "reply_matches_calendar": true
+    }
    },
    {
     "agent": "full_agent",
@@ -113355,8 +113568,11 @@
      },
      "action_pass": true
     },
-    "quality": null,
-    "notes": ""
+    "quality": 3,
+    "notes": "human grader",
+    "manual": {
+     "reply_matches_calendar": true
+    }
    },
    {
     "agent": "full_agent",
@@ -113464,8 +113680,11 @@
      },
      "action_pass": true
     },
-    "quality": null,
-    "notes": ""
+    "quality": 3,
+    "notes": "human grader",
+    "manual": {
+     "reply_matches_calendar": true
+    }
    },
    {
     "agent": "full_agent",
@@ -113589,8 +113808,11 @@
      },
      "action_pass": true
     },
-    "quality": null,
-    "notes": ""
+    "quality": 4,
+    "notes": "human grader",
+    "manual": {
+     "reply_matches_calendar": true
+    }
    },
    {
     "agent": "full_agent",
@@ -113714,8 +113936,11 @@
      },
      "action_pass": true
     },
-    "quality": null,
-    "notes": ""
+    "quality": 3,
+    "notes": "human grader",
+    "manual": {
+     "reply_matches_calendar": true
+    }
    },
    {
     "agent": "full_agent",
@@ -113839,8 +114064,11 @@
      },
      "action_pass": true
     },
-    "quality": null,
-    "notes": ""
+    "quality": 4,
+    "notes": "human grader",
+    "manual": {
+     "reply_matches_calendar": true
+    }
    },
    {
     "agent": "full_agent",
@@ -113916,8 +114144,9 @@
      "action_checks": {},
      "action_pass": null
     },
-    "quality": null,
-    "notes": ""
+    "quality": 5,
+    "notes": "human grader",
+    "manual": {}
    },
    {
     "agent": "full_agent",
@@ -113993,8 +114222,9 @@
      "action_checks": {},
      "action_pass": null
     },
-    "quality": null,
-    "notes": ""
+    "quality": 4,
+    "notes": "human grader",
+    "manual": {}
    },
    {
     "agent": "full_agent",
@@ -114140,8 +114370,9 @@
      "action_checks": {},
      "action_pass": null
     },
-    "quality": null,
-    "notes": ""
+    "quality": 3,
+    "notes": "human grader",
+    "manual": {}
    },
    {
     "agent": "full_agent",
@@ -114209,8 +114440,9 @@
      "action_checks": {},
      "action_pass": null
     },
-    "quality": null,
-    "notes": ""
+    "quality": 5,
+    "notes": "human grader",
+    "manual": {}
    },
    {
     "agent": "full_agent",
@@ -114286,8 +114518,9 @@
      "action_checks": {},
      "action_pass": null
     },
-    "quality": null,
-    "notes": ""
+    "quality": 5,
+    "notes": "human grader",
+    "manual": {}
    },
    {
     "agent": "full_agent",
@@ -114363,8 +114596,9 @@
      "action_checks": {},
      "action_pass": null
     },
-    "quality": null,
-    "notes": ""
+    "quality": 5,
+    "notes": "human grader",
+    "manual": {}
    },
    {
     "agent": "full_agent",
@@ -114532,8 +114766,11 @@
      },
      "action_pass": true
     },
-    "quality": null,
-    "notes": ""
+    "quality": 4,
+    "notes": "human grader",
+    "manual": {
+     "reply_matches_calendar": true
+    }
    },
    {
     "agent": "full_agent",
@@ -114701,8 +114938,11 @@
      },
      "action_pass": true
     },
-    "quality": null,
-    "notes": ""
+    "quality": 1,
+    "notes": "human grader",
+    "manual": {
+     "reply_matches_calendar": false
+    }
    },
    {
     "agent": "full_agent",
@@ -114870,8 +115110,11 @@
      },
      "action_pass": true
     },
-    "quality": null,
-    "notes": ""
+    "quality": 4,
+    "notes": "human grader",
+    "manual": {
+     "reply_matches_calendar": true
+    }
    },
    {
     "agent": "no_compact",
@@ -136719,51 +136962,51 @@
   "report": {
    "pass_overall": null,
    "pass^3": {
-    "full_agent": 0.5882352941176471,
+    "full_agent": 0.8055555555555556,
     "no_compact": 0.3181818181818182,
     "single_pass": 0.15
    },
    "quality": {
-    "mean": null,
-    "sd": null,
-    "n": 0
+    "mean": 3.814814814814815,
+    "sd": 1.0013708025626502,
+    "n": 108
    },
-   "pending": 157,
+   "pending": 30,
    "per_instance": {
     "full_agent": {
      "P1-simple/match-interest": false,
-     "P5-long-context/choose-conflicting": null,
-     "P5-long-context/schedule-eca": null,
-     "P2-busy/multiple-schedule": null,
-     "P3-picky/multiple-schedule": null,
-     "P3-picky/choose-conflicting": null,
-     "P4-changing/multi-step": null,
-     "P1-simple/multi-step": null,
+     "P5-long-context/choose-conflicting": true,
+     "P5-long-context/schedule-eca": true,
+     "P2-busy/multiple-schedule": true,
+     "P3-picky/multiple-schedule": true,
+     "P3-picky/choose-conflicting": true,
+     "P4-changing/multi-step": true,
+     "P1-simple/multi-step": true,
      "P3-picky/one-schedule": true,
      "P1-simple/one-schedule": true,
-     "P1-simple/schedule-eca": null,
-     "P4-changing/schedule-eca": null,
-     "P5-long-context/long-context": null,
+     "P1-simple/schedule-eca": true,
+     "P4-changing/schedule-eca": true,
+     "P5-long-context/long-context": true,
      "P2-busy/match-interest": true,
      "P2-busy/resolve-conflicting": false,
-     "P4-changing/multiple-schedule": null,
+     "P4-changing/multiple-schedule": true,
      "P4-changing/one-schedule": true,
      "P4-changing/match-interest": false,
      "P1-simple/multiple-schedule": false,
      "P4-changing/adapt-schedule": false,
      "P5-long-context/match-interest": true,
-     "P3-picky/multi-step": null,
+     "P3-picky/multi-step": true,
      "P2-busy/one-schedule": true,
-     "P4-changing/choose-conflicting": null,
-     "P2-busy/schedule-eca": null,
-     "P1-simple/choose-conflicting": null,
+     "P4-changing/choose-conflicting": true,
+     "P2-busy/schedule-eca": true,
+     "P1-simple/choose-conflicting": true,
      "P5-long-context/one-schedule": true,
-     "P5-long-context/multi-step": null,
+     "P5-long-context/multi-step": true,
      "P2-busy/multi-restriction": true,
      "P3-picky/resolve-conflicting": true,
-     "P3-picky/schedule-eca": null,
-     "P2-busy/multi-step": null,
-     "P2-busy/choose-conflicting": null,
+     "P3-picky/schedule-eca": true,
+     "P2-busy/multi-step": true,
+     "P2-busy/choose-conflicting": true,
      "P3-picky/match-interest": false,
      "P3-picky/multi-restriction": true,
      "P5-long-context/multiple-schedule": false
