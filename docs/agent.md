@@ -37,7 +37,7 @@ Supervisor loop [2]: for each student message, memory resolves contradictions an
 
 ### Final results (paper): run C2
 
-Batch `2026-12-08T04:22:53` in `eval/results/results.json`, the code in this repo. 3 trials per agent per instance (324 trials), automatic checks only (manual grading not done yet). Regenerate every number below with `python -m eval.summarize 2026-12-08T04:22:53` and the verifier numbers with `eval/results/verifier-stats.json` (`README.md`, Reproduce the results).
+Batch `2026-12-08T04:22:53` in `eval/results/results.json`, the code in this repo. 3 trials per agent per instance (324 trials). The table uses automatic checks. All 108 `full_agent` trials were also graded by a human: with the manual checks its pass^3 is still 29/36, and quality is 3.81 (SD 1.00) on the 1-5 scale. Baseline trials were not manually graded. Regenerate every number below with `python -m eval.summarize 2026-12-08T04:22:53` and the verifier numbers with `eval/results/verifier-stats.json` (`README.md`, Reproduce the results).
 
 | | `full_agent` | `no_compact` | `single_pass` |
 |---|---|---|---|
@@ -80,7 +80,7 @@ Batch 3's last 4 `single_pass` trials first failed on the API account's credit l
 - All batches: `full_agent` and `no_compact` sometimes register the student without being asked (13-17 trials per agent per batch, 32 and 33 of 72 `full_agent` + `no_compact` trials in batches 4 and 5)
 
 ### 3-trial runs (`eval/results/results.json`, `eval/results/fix-*.json`)
-3 trials per agent/ablation per eval_instance (324 trials per run), automatic checks only (manual grading not done yet). pass^3 = instances where all 3 trials pass, trials = trials that pass. Same fixtures, profiles, tasks, model, date and seed as the pipeline check, and batch 2's router (student state). Cost = `full_agent` at $3 / $15 per million input / output tokens.
+3 trials per agent/ablation per eval_instance (324 trials per run), automatic checks only (only run C2's `full_agent` trials were manually graded). pass^3 = instances where all 3 trials pass, trials = trials that pass. Same fixtures, profiles, tasks, model, date and seed as the pipeline check, and batch 2's router (student state). Cost = `full_agent` at $3 / $15 per million input / output tokens.
 
 | Run | History limit | `full_agent` pass^3 / trials | `no_compact` pass^3 / trials | `single_pass` pass^3 / trials | Cost (`full_agent`) |
 |---|---|---|---|---|---|

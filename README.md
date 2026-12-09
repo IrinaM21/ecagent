@@ -153,7 +153,7 @@ For each trial, `Evaluator.make_eval_instance` creates a fresh agent with its ow
 - `load(conversation_history, intake_profile, run_id=None, usage=None)`: gets only the profile's `agent_visible` fields (never `eval_only`, which holds the answers).
 - `run(message, usage) -> (reply, selection)`: called once per scripted turn. `reply` is the text shown to the student, `selection` is the list of activities it recommends or adds, each a dict with `kind` (`"event"` or `"club"`), `id` (database id) and `date` (events). Picks are graded on the database row, not on the agent's description.
 - The task's database: `Evaluator.db_path(task_id)` (SQLite, tables `events` and `clubs`).
-- The calendar and registration objects it's given (`SimulatedCalendar` in `agent/calendars.py`: `get_events`, `add_event`, `remove_event`; `SimulatedRegistration` in `agent/registration.py`: `register`). Actions are graded from their final state, not from what the reply claims. In `multi-step` (Task 9) the first registration call fails on purpose.
+- The calendar and registration objects it's given (`SimulatedCalendar` in `agent/calendars.py`: `get_events`, `add_event`, `remove_event`, and `SimulatedRegistration` in `agent/registration.py`: `register`). Actions are graded from their final state, not from what the reply claims. In `multi-step` (Task 9) the first registration call fails on purpose.
 
 Then run `python -m eval.eval "my agent"` and summarize the new batch. To run only your agent, set `AGENTS = ["my_agent"]`.
 

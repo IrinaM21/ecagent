@@ -16,3 +16,7 @@ memory.json
 data/campus.db
 
 cleanup/
+
+*.zip
+
+ecagent_from_zip/
