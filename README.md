@@ -89,6 +89,8 @@ export ANTHROPIC_API_KEY=...        # all modules use claude-sonnet-4-6 (MODEL i
 python -m scraper.scrape            # build data/campus.db (real use, the eval uses data/fixtures/, see Tests)
 ```
 
+Requires Python 3.9+ (tested on 3.14). The historical early test (`eval/early/`, `docs/early-results.md`) also needs `pip install anthropic`, which the rest of the code doesn't use.
+
 Run everything from the repo root (imports are `agent.*`, `scraper.*`, `utils`).
 
 ### Tests

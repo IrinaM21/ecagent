@@ -101,8 +101,8 @@ class ECAgent(Utils):
 
         {respond}""".strip()
 
-    # this week's first and last day (the 7 days starting today)
     def week(self):
+        """This week's first and last day (the 7 days starting today)."""
         first = date.fromisoformat(self.today) if self.today else date.today()
         return first.isoformat(), (first + timedelta(days=6)).isoformat()
 
@@ -121,8 +121,8 @@ class ECAgent(Utils):
             {"name": "FINISH", "description": "the request is answered"},
         ]
 
-    # which steps the router may pick right now: register/calendar only after the student approved
     def available(self, data, approved):
+        """Which steps the router may pick right now: register/calendar only after the student approved."""
         pending = self.m.read_note("plan")
         subagents = self.get_subagents()
         if not (approved and pending):
@@ -131,8 +131,8 @@ class ECAgent(Utils):
             subagents = [s for s in subagents if s["name"] != "register"]
         return subagents
 
-    # separate yes/no check on the student's reply ("maybe" or a question counts as no)
     def check_approval(self, user_input, pending, usage=None):
+        """Separate yes/no check on the student's reply ("maybe" or a question counts as no)."""
         plan = "; ".join(f"{a['title']} ({a['date']} {a['start']})" for a in pending)
         prompt = f"""You check student replies for an extracurricular planner.
 
@@ -148,23 +148,6 @@ class ECAgent(Utils):
         approved = answer.startswith("YES")
         self.log("check_approval", answer=answer, approved=approved)
         return approved
-
-    # separate yes/no check: does the student's message ask for activities? (retrieve before replying, see run)
-    # commented out with its call in run (see the TODO there)
-    # def asks_for_activities(self, user_input, usage=None):
-    #     prompt = f"""You check student messages for an extracurricular planner.
-    #
-    #     Decide whether the student's message asks the planner to find, suggest, recommend or schedule activities
-    #     (campus events or student clubs), even if it names no topic. Approving or rejecting a proposed plan, or
-    #     only sharing information, counts as not asking.
-    #
-    #     <student_message>{user_input}</student_message>
-    #
-    #     Reply with only YES or NO."""
-    #     answer = self.text_of(self.call([{"role": "user", "content": prompt}], max_tokens=10, usage=usage)).strip().upper()
-    #     asks = answer.startswith("YES")
-    #     self.log("asks_for_activities", answer=answer, asks=asks)
-    #     return asks
 
     def route(self, task, results, usage=None, subagents=None):
         """
@@ -216,8 +199,8 @@ class ECAgent(Utils):
         data["activities"] = self.rec.rank_candidates(task, state, data.get("activities", []), usage)
         return self.rec.summarize(data["activities"], "activities")
 
-    # calendar events + email commitments, plus any problems reading them
     def busy_context(self, usage=None):
+        """Calendar events + email commitments, plus any problems reading them."""
         first, last = self.week()
         events, problems = [], []
         try:
@@ -256,6 +239,7 @@ class ECAgent(Utils):
 
     @staticmethod
     def listing(activities):
+        """Numbered list of activities (KEYS only) for the verifier's prompts."""
         return "\n".join(f"{i}. {json.dumps({k: a.get(k) for k in KEYS})}" for i, a in enumerate(activities, 1))
 
     def ask_json(self, prompt, step, fallback, max_tokens=1024, usage=None):
@@ -467,8 +451,8 @@ class ECAgent(Utils):
         data["added"] = data["selection"] = [r["activity"] for r in results if r["verified"]]
         return self.s.summarize_added(results, removed)
 
-    # register for the approved plan, retrying a failed try once (never claims a registration that didn't happen)
     def step_register(self, task, data, usage=None, retries=1):
+        """Register for the approved plan, retrying a failed try once (never claims a registration that didn't happen)."""
         items = self.m.read_note("plan") or data.get("added") or []
         data["registration"] = []
         data.setdefault("selection", items)
@@ -552,7 +536,6 @@ class ECAgent(Utils):
                      "scheduler": self.step_scheduler, "calendar": self.step_calendar,
                      "register": self.step_register}
 
-        # asked = False  # asks_for_activities runs at most once per turn
         # one replan per turn: a reply the verifier rejects goes back to the router with the failures
         for attempt in range(2):
             for _ in range(MAX_STEPS):
@@ -562,17 +545,8 @@ class ECAgent(Utils):
                     self.log("route_rejected", subagent=name)  # e.g. calendar without approval: never run it
                     name = "user"
                 if name in ("user", "FINISH"):
-                    # TODO: uncomment if replying "nothing found" without searching comes up in eval (also `asked = False`
-                    # above the loop and asks_for_activities), and delete the `break` below the block
-                    # # retrieve before replying (enforced in code, not by the router): a request for activities
-                    # # never gets a reply before a search this turn. Not on approval turns (the plan is in memory)
-                    # if asked or approved or "activities" in data:
-                    #     break
-                    # asked = True
-                    # if not self.asks_for_activities(user_input, usage):
-                    #     break
-                    # self.log("retrieve_before_reply", router_choice=name)
-                    # name = "retriever"
+                    # a code check that forces a search before replying was tested and removed: the router always
+                    # searched first (docs/design-decisions.md, Agent, retrieve before replying)
                     break
                 try:
                     results.append(subagents[name](user_input, data, usage))

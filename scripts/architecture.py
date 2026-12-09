@@ -72,63 +72,63 @@ def label(ax, x, y, text, ha="center"):
 
 
 def main():
-    fig, ax = plt.subplots(figsize=(15.6, 5.9), facecolor="white")
+    fig, ax = plt.subplots(figsize=(15.6, 4.75), facecolor="white")
     ax.set_xlim(0, 15.8)
-    ax.set_ylim(2.85, 8.55)
+    ax.set_ylim(3.05, 7.65)
     ax.axis("off")
 
     # top level: student, the agent (root of the tree), memory + compactor
-    person(ax, 1.5, 6.45, "Student")
-    component(ax, 5.9, 5.6, 2.2, 1.8, "ECAgent\n(router)", fill=AGENT_FILL, bold=True, edge_width=2.2)
-    line(ax, [(2.5, 6.95), (5.9, 6.95)])
-    label(ax, 4.2, 7.2, "initial query")
-    line(ax, [(5.9, 6.2), (2.5, 6.2)])
-    label(ax, 4.2, 5.95, "plan draft / reply")
-    line(ax, [(6.5, 7.4), (6.5, 7.75), (7.5, 7.75), (7.5, 7.4)])          # verifier: checks every draft reply
-    label(ax, 7.0, 8.12, "verify draft reply\n(fail: replan once, then rewrite)")
+    person(ax, 1.5, 6.15, "Student")
+    component(ax, 5.9, 5.6, 2.2, 1.4, "ECAgent\n(router)", fill=AGENT_FILL, bold=True, edge_width=2.2)
+    line(ax, [(2.5, 6.6), (5.9, 6.6)])
+    label(ax, 4.2, 6.82, "initial query")
+    line(ax, [(5.9, 5.95), (2.5, 5.95)])
+    label(ax, 4.2, 5.75, "plan draft / reply")
+    line(ax, [(6.6, 7.0), (6.6, 7.3), (7.4, 7.3), (7.4, 7.0)])            # verifier: checks every draft reply
+    label(ax, 7.6, 7.4, "verify draft reply\n(fail: replan once, then rewrite)", ha="left")  # beside the loop (shorter)
 
-    cylinder(ax, 11.0, 5.9, 1.5, 1.6, "Memory\n(state, notes)")
-    line(ax, [(8.1, 7.15), (11.0, 7.15)])
-    label(ax, 9.55, 7.4, "messages")
-    line(ax, [(11.0, 6.2), (8.1, 6.2)])
-    label(ax, 9.55, 6.68, "student state: interests,\ngoals, dislikes, preferences,\nschedule, constraints")
-    line(ax, [(11.5, 5.9), (11.5, 5.55), (12.0, 5.55), (12.0, 5.9)])     # self-loop: nothing to compact
-    label(ax, 11.35, 5.68, "under token limit:\nkeep messages", ha="right")
+    cylinder(ax, 11.0, 5.75, 1.5, 1.3, "Memory\n(state, notes)")
+    line(ax, [(8.1, 6.8), (11.0, 6.8)])
+    label(ax, 9.55, 7.0, "messages")
+    line(ax, [(11.0, 6.0), (8.1, 6.0)])
+    label(ax, 9.55, 6.4, "student state: interests,\ngoals, dislikes, preferences,\nschedule, constraints")
+    line(ax, [(11.5, 5.75), (11.5, 5.47), (12.0, 5.47), (12.0, 5.75)])   # self-loop: nothing to compact
+    label(ax, 11.35, 5.6, "under token limit:\nkeep messages", ha="right")
 
-    component(ax, 13.3, 6.0, 1.8, 1.3, "Compactor")
-    line(ax, [(12.5, 7.0), (13.3, 7.0)])
-    label(ax, 13.8, 7.75, "every message: contradictions\nnear token limit: summary")
-    line(ax, [(13.3, 6.35), (12.5, 6.35)])
-    label(ax, 14.2, 5.75, "updated state / summary")
+    component(ax, 13.3, 5.85, 1.8, 1.0, "Compactor")
+    line(ax, [(12.5, 6.6), (13.3, 6.6)])
+    label(ax, 14.2, 7.2, "every message: contradictions\nnear token limit: summary")
+    line(ax, [(13.3, 6.1), (12.5, 6.1)])
+    label(ax, 14.2, 5.6, "updated state / summary")
 
     # second level: the subagents. The router picks one, the agent's code runs it, results come back up
-    component(ax, 2.4, 3.1, 2.0, 1.0, "Retriever")
+    component(ax, 2.4, 3.3, 2.0, 0.8, "Retriever")
     line(ax, [(6.1, 5.6), (6.1, 4.9), (2.9, 4.9), (2.9, 4.1)])            # agent -> retriever
     label(ax, 4.2, 5.15, "activity request, nothing found yet")
     line(ax, [(3.9, 4.1), (3.9, 4.6), (6.35, 4.6), (6.35, 5.6)])          # retriever -> agent
     label(ax, 5.0, 4.35, "found activities")
 
-    component(ax, 5.9, 3.1, 2.2, 1.0, "Recommender")
+    component(ax, 5.9, 3.3, 2.2, 0.8, "Recommender")
     line(ax, [(6.75, 5.6), (6.75, 4.1)])                                  # agent -> recommender
     label(ax, 6.65, 4.35, "rank", ha="right")
     line(ax, [(7.25, 4.1), (7.25, 5.6)])                                  # recommender -> agent
     label(ax, 7.35, 4.35, "ranked", ha="left")
 
-    component(ax, 8.9, 3.1, 1.9, 1.0, "Scheduler")
+    component(ax, 8.9, 3.3, 1.9, 0.8, "Scheduler")
     line(ax, [(7.85, 5.6), (7.85, 4.9), (10.4, 4.9), (10.4, 4.1)])        # agent -> scheduler
     label(ax, 9.25, 5.1, "activities found, plan needed")
     line(ax, [(9.5, 4.1), (9.5, 4.6), (7.6, 4.6), (7.6, 5.6)])            # scheduler -> agent
     label(ax, 9.4, 4.35, "candidate plans", ha="right")
 
     # actions after the student approves, and the data the subagents use
-    cylinder(ax, 11.7, 3.0, 1.7, 1.2, "Calendar +\nregistration")
+    cylinder(ax, 11.7, 3.15, 1.7, 1.05, "Calendar +\nregistration")
     line(ax, [(8.0, 5.6), (8.0, 5.3), (12.55, 5.3), (12.55, 4.2)])        # agent -> calendar
     label(ax, 12.65, 4.75, "approved plan", ha="left")
-    line(ax, [(11.7, 3.6), (10.8, 3.6)])
-    label(ax, 11.25, 3.85, "busy time")
-    cylinder(ax, 0.3, 3.0, 1.4, 1.2, "Events +\nclubs DB")              # beside the retriever (shorter figure)
-    line(ax, [(2.4, 3.6), (1.7, 3.6)])
-    label(ax, 2.05, 3.85, "search")
+    line(ax, [(11.7, 3.7), (10.8, 3.7)])
+    label(ax, 11.25, 3.92, "busy time")
+    cylinder(ax, 0.3, 3.15, 1.4, 1.05, "Events +\nclubs DB")             # beside the retriever (shorter figure)
+    line(ax, [(2.4, 3.7), (1.7, 3.7)])
+    label(ax, 2.05, 3.92, "search")
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(OUT, dpi=200, facecolor="white", bbox_inches="tight")
