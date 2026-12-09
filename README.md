@@ -1,7 +1,7 @@
 # ecagent
 Agentic AI assistant for discovering and planning extracurricular activities
 
-**Where to start:** Setup and Reproduce the results (below) → `docs/agent.md` (agent design, eval setup, all results) → `docs/design-decisions.md` (why each choice was made) → `docs/benchmark.md` (simulated students).
+**Where to start:** Setup and Reproduce the results (below) → `docs/agent.md` (agent design, eval setup, all results) → `docs/design-decisions.md` (why each choice was made) → `docs/benchmark.md` (simulated students) → Evaluating your own agent / Interpreting results (below).
 
 ## Repo Structure
 
@@ -108,7 +108,7 @@ python -m eval.manual_grading       # manual labels + quality for the last batch
 python -m eval.summarize            # results tables for the newest batch (--list, a batch_id, --figure out.png)
 ```
 
-The eval caps the chat history at 1,500 tokens (real use: the model's context window) so compaction actually runs (`docs/design-decisions.md`, Evaluation). The 3-trial runs so far (limit off, limit 1,500, + verifier) are summarized in `docs/agent.md` (Results), but manual grading hasn't been done yet. Each run is a new batch in `eval/results/results.json`, timestamped by its start time (`batch_id`) with its description. Earlier runs are never replaced. Each batch stores its step 7 report (`report`, `docs/agent.md` Experimental Setup), undecided (`None`) until manual grading is done and recomputed after every `manual_grading` session.
+The eval caps the chat history at 1,500 tokens (real use: the model's context window) so compaction actually runs (`docs/design-decisions.md`, Evaluation). The 3-trial runs so far (limit off, limit 1,500, + verifier) are summarized in `docs/agent.md` (Results). For the paper's batch (`2026-12-08T04:22:53`), all 108 `full_agent` trials were graded by a human (manual checks + quality 1-5: mean 3.81, SD 1.00). Baseline trials were not manually graded, so their manual checks stay pending and `pass_overall` stays `None`. Each run is a new batch in `eval/results/results.json`, timestamped by its start time (`batch_id`) with its description. Earlier runs are never replaced. Each batch stores its step 7 report (`report`, `docs/agent.md` Experimental Setup), undecided (`None`) until manual grading is done and recomputed after every `manual_grading` session.
 
 ### Reproduce the results
 
@@ -141,6 +141,36 @@ versions of the agent code that were never committed on their own (A and B: no v
 C: verifier without the added context, fixes: one change each on top of A). Their raw trials are kept, so their
 tables can be regenerated (`python -m eval.summarize <batch_id>` or `--path eval/results/fix-<name>.json`), but
 they can't be rerun from this commit. Each batch's `description` says what was different.
+
+### Evaluating your own agent
+
+The benchmark is in `eval/`: tasks (`benchmark-tasks.json`), simulated students (`profiles/simulated-profiles.json`), and one database + answer key per task (`fixtures/<task>.json`, built into SQLite by `python -m eval.fixtures.build_fixtures`). Answer keys were frozen on 2026-11-12, don't edit them.
+
+For each trial, `Evaluator.make_eval_instance` creates a fresh agent with its own simulated calendar and registration tool, and `Evaluator.run_trial` drives it. To test another agent, add its name to `AGENTS` in `eval/eval.py` and construct it in `make_eval_instance`. It needs:
+
+- `load(conversation_history, intake_profile, run_id=None, usage=None)`: gets only the profile's `agent_visible` fields (never `eval_only`, which holds the answers).
+- `run(message, usage) -> (reply, selection)`: called once per scripted turn. `reply` is the text shown to the student, `selection` is the list of activities it recommends or adds, each a dict with `kind` (`"event"` or `"club"`), `id` (database id) and `date` (events). Picks are graded on the database row, not on the agent's description.
+- The task's database: `Evaluator.db_path(task_id)` (SQLite, tables `events` and `clubs`).
+- The calendar and registration objects it's given (`SimulatedCalendar` in `agent/calendars.py`: `get_events`, `add_event`, `remove_event`; `SimulatedRegistration` in `agent/registration.py`: `register`). Actions are graded from their final state, not from what the reply claims. In `multi-step` (Task 9) the first registration call fails on purpose.
+
+Then run `python -m eval.eval "my agent"` and summarize the new batch. To run only your agent, set `AGENTS = ["my_agent"]`.
+
+### Interpreting results
+
+`python -m eval.summarize <batch_id>` prints, per system:
+
+- **pass^3 (auto)**: instances (task x profile, 36 total) where all 3 trials passed every automatic check. The main reliability score.
+- **trials passed / pass@3**: per-trial pass rate, and instances passed at least once. A big gap between pass@3 and pass^3 means the agent is inconsistent.
+- **required actions**: trials where the calendar and registration ended in the required state (events added, conflict removed, registration confirmed). N/A for single-pass, which can't act.
+- **Per check / by task / by profile**: which checks fail (e.g. `fits_schedule`, `interest`, `no_superseded_facts`) and where. P4 (changing preferences) and P5 (long history) test context management.
+
+After manual grading (`python -m eval.manual_grading`), the batch's `report` in `results.json` adds:
+
+- `pass^3`: automatic + manual checks (`reply_matches_calendar`, `no_superseded_facts`, `nothing_fits_justified`).
+- `quality`: mean and SD of the 1-5 ratings (rubric in the benchmark paper, Section 4).
+- `pass_overall`: True if the agent's pass^3 is at least 10 points above both baselines, mean quality is at least 4 and SD at most 0.5. `None` while any trial is ungraded.
+
+Run-to-run variation is about ±3 instances (single-pass ranged 13-18 over seven runs), so compare systems on differences larger than that.
 
 ## Usage
 
