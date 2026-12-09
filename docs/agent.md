@@ -1,42 +1,19 @@
-# Assistant
+# ECAgent
 
-## Introduction
+## Overview
 
-### Problem
+ECAgent helps UIUC students find extracurricular activities (campus events and clubs) that match their interests and fit their schedules, and adds approved plans to their calendar. A router (supervisor loop) calls subagents for retrieval, ranking and scheduling, memory keeps a structured, up-to-date note of the student, and every reply is checked before it is sent. This page is the technical companion to our agent paper: how the agent is built (Agent Design), how it is evaluated (Experimental Setup) and every eval run so far (Results). Design choices and their reasons are in `docs/design-decisions.md`, the simulated students in `docs/benchmark.md`.
 
-### Limitations
-
-### Approach
-
-### Results
-
-### Overview
-
-## Related Work
-
-### Similar Agents
-- CoS [1]
-- ScheduleMe [2]
-- Calendar.help [3]
-
-### Technical Approaches
-
-CoS: [1]
-
-ScheduleMe: [2]
-
-Calendar.help: [3]
-
-### Comparison
+Related agents we build on: CoS [1] (ranking candidate plans), ScheduleMe [2] (supervisor loop over specialized agents) and Calendar.help [3] (explicit task-to-agent mapping, human approval before acting).
 
 ## Agent Design
 
 ![agent-architecture](./figures/architecture.png)
 
-One turn: (1) student request, (2) memory update (compactor), (3) retriever, (4) recommender, (5) scheduler, (6) plan draft to the student, (7) approved plan to the calendar (`scripts/architecture.py`).
+One turn: (1) student request, (2) memory update (compactor), (3) retriever, (4) recommender, (5) scheduler, (6) plan draft to the student, checked by the verifier, (7) approved plan to the calendar (`scripts/architecture.py`).
 
 ### Components
-- (`agent/agent.py`): Interfaces with the user and coordinates actions [2]. Interprets the query and validates ECAgent response [3].
+- (`agent/agent.py`): Interfaces with the user and coordinates actions [2]. Interprets the query and validates ECAgent response [3]. The verifier is part of this module: it checks every draft reply (grounded in the activity data and the student's state, fits the student's interests and constraints, fits the schedule, does what was asked).
 - (`agent/retriever.py`): Discovers relevant events from event info cached in `scraper/db.py` (scraped weekly by `scraper/scrape.py`). If there are insufficient relevant results (k < 3 at approval score threshold = 7), appends info found with web_search / web_fetch. Converts event info to a common structured representation [4].
 - (`agent/memory.py`): Persistent memory (structured note-taking). Calls context management (`agent/compactor.py`) module if near token limit, returns relevant user interest and preference info.
 - (`agent/compactor.py`): Identifies salient details, contradictions in persistent memory --> LLM-generated summary (`Claude Sonnet 4.6`)
@@ -44,7 +21,7 @@ One turn: (1) student request, (2) memory update (compactor), (3) retriever, (4)
 - (`agent/scheduler.py`): Generates candidate schedules, checks them against hard constraints. The final selection (`agent/recommender.py`) is returned to the main agent (`agent/agent.py`) for validation and user approval.
 
 ### Pipeline
-Supervisor loop [2]: for each student message, memory resolves contradictions and manages context, then the router (`agent/agent.py`) picks the next action from the task + results so far + user input (retriever, recommender, scheduler, calendar, or reply to the student). The router sees the student's `state` note, so a request that names no interest still leads to a search (see `docs/design-decisions.md`). Subagents return their results to the agent. Each turn ends with a reply, checked by the verifier (grounded in the data, fits the student's likes and constraints, fits the schedule, does what was asked). A rejected reply goes back to the router once. Plans are only added to the calendar after the student approves them.
+Supervisor loop [2]: for each student message, memory resolves contradictions and manages context, then the router (`agent/agent.py`) picks the next action from the task + results so far + user input (retriever, recommender, scheduler, calendar, or reply to the student). The router sees the student's `state` note, so a request that names no interest still leads to a search (see `docs/design-decisions.md`). Subagents return their results to the agent. Each turn ends with a reply, checked by the verifier (grounded in the data, fits the student's likes and constraints, fits the schedule, does what was asked). A rejected reply goes back to the router once (replan), and a second rejection gets one rewrite with the failed checks. Plans are only added to the calendar after the student approves them.
 
 ## Experimental Setup
 
@@ -57,6 +34,28 @@ Supervisor loop [2]: for each student message, memory resolves contradictions an
 7. Report results (`eval/results/results.json`): Overall pass/fail (`pass_overall=True` if average pass^3 per instance is at least 10 percentage points higher than both baselines', mean per-trial quality scores >= 4, with standard deviation <= 0.5, else `False`) + pass^3 and quality score for each instance/trial
 
 ## Results
+
+### Final results (paper): run C2
+
+Batch `2026-12-08T04:22:53` in `eval/results/results.json`, the code in this repo. 3 trials per agent per instance (324 trials), automatic checks only (manual grading not done yet). Regenerate every number below with `python -m eval.summarize 2026-12-08T04:22:53` and the verifier numbers with `eval/results/verifier-stats.json` (`README.md`, Reproduce the results).
+
+| | `full_agent` | `no_compact` | `single_pass` |
+|---|---|---|---|
+| pass^3 (instances) | 29/36 (80.6%) | 21/36 (58.3%) | 16/36 (44.4%) |
+| Trials passed | 95/108 (88.0%) | 72/108 (66.7%) | 65/108 (60.2%) |
+| Required actions | 62/66 | 61/66 | N/A |
+| Tokens / cost per trial | 38.8k / $0.189 | 32.1k / $0.138 | 8.8k / $0.033 |
+
+![results-by-task](./figures/results-by-task.png)
+
+The sections below are the runs that led here, in order: the pipeline check (1 trial per instance, batches 1-5), then the 3-trial runs (A, B, C, C2 and three single fixes).
+
+### Known weaknesses (from these runs)
+- **Verifier false rejections**: it rejects 79% of `full_agent`'s drafts in C2, often wrongly (replies that ask for approval before adding, check answers that can't be parsed), so most turns replan and cost goes up
+- **Constraints recorded as preferences**: in P4 `match-interest`, memory saved the student's new "no weekends" as a ranked soft preference, not a hard constraint, so the code checks (hard constraints only) allowed a Saturday event
+- **`adapt-schedule`** (0/3 trials): on the schedule-change turn the router ran the scheduler without retrieving activities first. The scheduler flagged the clashing planned event but had nothing to replace it with. On the approval turn there was no plan to approve, so the agent only proposed a replacement. The calendar stayed unchanged (clashing event not removed, nothing added), and the proposal on top of the two planned events breaks P4's limit of 2 activities per week
+- **Unrequested registration**: `full_agent` registered the student without being asked in 48 of 93 trials of tasks that don't ask for it. Not a graded check
+- **`match-interest`** (2/5 pass^3): open-ended requests sometimes get an event that doesn't fit the schedule (`club_or_fitting_event` 6/15 failures)
 
 ### Pipeline check (`docs/pipeline-check.md`, `eval/results/pipeline-check.json`)
 One trial per agent/ablation per eval_instance (36 x 3 = 108 trials per batch), automatic checks only (no manual grading), not the full eval. Pass = all automatic checks pass. Empty = no activity picked (fails once manually graded).
@@ -96,16 +95,12 @@ Batch 3's last 4 `single_pass` trials first failed on the API account's credit l
 - **Run-to-run variation**: `single_pass` runs the same code in every row (it has no history limit, verifier or fixes) and still ranges 13-18 pass^3 and 60-68 trials, so differences of that size are noise. Within run A, `full_agent` passed 32 instances at least once but 29 in all 3 trials
 - **No empty instances** for `full_agent` or `no_compact` in any run (`single_pass`: 2-6 trials)
 - **History limit (A --> B)**: compaction now runs, but only for P5 (~3k tokens of history, P1-P4 stay under 1,500): `full_agent` compacted once per P5 trial at load, `no_compact` truncated 64 times. Summarizing kept almost everything: `full_agent` passed 18/21 P5 trials with compaction vs. 19/21 without. `no_compact` stays weak on the profiles whose facts change (P4 1/21, P5 6/21 vs. 21-22/24 on P2, P3)
-- **Verifier (B --> C)**: both agents gained 3 pass^3 instances and lost none (`full_agent`: P1 `multiple-schedule`, P3 `resolve-conflicting`, P3 `match-interest`). `full_agent` passed all 24 P3 trials (20/24 before), `club_or_fitting_event` failures 11 --> 5, required actions 64/66 (62/66). Cost +35% (`no_compact` +68%). But it rejected 86% of `full_agent`'s replies (90% `no_compact`, failures: grounded 457, request 342, interests 12), so 199 trials replanned: much of the gain is the second attempt. Many rejections were false, from missing context: `request` only saw "Yes, please add it" on approval turns, and `grounded` didn't see the student's state (flagged "you dropped ECON 102", "before your rehearsal"), plus date-format nitpicks. Real catches: schedule claims for unchecked activities, "I'll add it now" + "Shall I add it?", unrequested registration. Run C2 (verifier with context, `docs/design-decisions.md`) measures the fix
-- **Verifier context (C --> C2)**: same results within run-to-run variation (`full_agent` 29/36, 95/108. Gained P5 `match-interest`, lost P1 `multiple-schedule` and P3 `match-interest`. P5 20/21 trials vs. 17/21), at +13% `full_agent` cost (the state goes into two checks per draft). Rejections only fell from 86% to 79% (`full_agent`) and 90% to 85% (`no_compact`). Of 510 rejected drafts: 94 were `request` failures for asking approval before adding to the calendar (the check doesn't know the agent always asks first), and 69 had a check whose answer couldn't be parsed (counts as a failure: 48 `grounded`, 27 `request`, and 31 drafts were rejected only for that). Remaining catches include real ones (a made-up "home every weekend" rule, "the only robotics activity this week" when the retriever found 5)
+- **Verifier (B --> C)**: both agents gained 3 pass^3 instances and lost none (`full_agent`: P1 `multiple-schedule`, P3 `resolve-conflicting`, P3 `match-interest`). `full_agent` passed all 24 P3 trials (20/24 before), `club_or_fitting_event` failures 11 --> 5, required actions 64/66 (62/66). Cost +35% (`no_compact` +68%). But it rejected 87% of `full_agent`'s replies (90% `no_compact`, failures: grounded 477, request 361, interests 12), so 206 trials replanned: much of the gain is the second attempt. Many rejections were false, from missing context: `request` only saw "Yes, please add it" on approval turns, and `grounded` didn't see the student's state (flagged "you dropped ECON 102", "before your rehearsal"), plus date-format nitpicks. Real catches: schedule claims for unchecked activities, "I'll add it now" + "Shall I add it?", unrequested registration. Run C2 (verifier with context, `docs/design-decisions.md`) measures the fix
+- **Verifier context (C --> C2)**: same results within run-to-run variation (`full_agent` 29/36, 95/108. Gained P5 `match-interest`, lost P1 `multiple-schedule` and P3 `match-interest`. P5 20/21 trials vs. 17/21), at +13% `full_agent` cost (the state goes into two checks per draft). Rejections only fell from 87% to 79% (`full_agent`) and 90% to 85% (`no_compact`). Of 510 rejected drafts: 94 were `request` failures for asking approval before adding to the calendar (the check doesn't know the agent always asks first), and 69 had a check whose answer couldn't be parsed (counts as a failure: 48 `grounded`, 27 `request`, and 31 drafts were rejected only for that). Remaining catches include real ones (a made-up "home every weekend" rule, "the only robotics activity this week" when the retriever found 5)
 - **Register only when asked**: unrequested registrations 48 --> 0 (`full_agent`) and 46 --> 0 (`no_compact`), but `multi-step` (the only task that asks) registered in 11/15 and 12/15 trials (15/15 before): the yes/no check said "no" on all 6 P1 `multi-step` approvals and 1 P5 one. A reworded prompt (the approval only confirms the plan, it doesn't take back a request to register) answered all 22 eval request/approval pairs correctly (2 calls each). Not run as a 3-trial eval yet. Pass rates are unaffected (registration isn't a graded check). Not in the code yet
 - **No false "no data" claims**: no measurable effect, nothing left to fix (0 empty instances and no false "nothing found" replies in run A). Not in the code
 - **Response check without activities**: best of the three fixes (`full_agent` 30/36, 95/108, `hard_constraints` failures 5 --> 2), within run-to-run variation, +2% cost. Covered in the code by the verifier, which checks every reply (run C)
 - The fixes ran as in-memory variants of the run A code, 3 at a time in parallel with run B. One run B trial hit a network error and was rerun with run B's code. Run C's first attempt hit the API credit limit after 3 trials, and the other 321 were rerun into the same batch
-
-## Discussion
-
-## Conclusion
 
 ## References
 [1] @misc{zhao2025cosoptimaleventscheduling,

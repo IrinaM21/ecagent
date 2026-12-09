@@ -72,9 +72,9 @@ def label(ax, x, y, text, ha="center"):
 
 
 def main():
-    fig, ax = plt.subplots(figsize=(15.6, 8.3), facecolor="white")
+    fig, ax = plt.subplots(figsize=(15.6, 5.9), facecolor="white")
     ax.set_xlim(0, 15.8)
-    ax.set_ylim(0.3, 8.3)
+    ax.set_ylim(2.85, 8.55)
     ax.axis("off")
 
     # top level: student, the agent (root of the tree), memory + compactor
@@ -84,6 +84,8 @@ def main():
     label(ax, 4.2, 7.2, "initial query")
     line(ax, [(5.9, 6.2), (2.5, 6.2)])
     label(ax, 4.2, 5.95, "plan draft / reply")
+    line(ax, [(6.5, 7.4), (6.5, 7.75), (7.5, 7.75), (7.5, 7.4)])          # verifier: checks every draft reply
+    label(ax, 7.0, 8.12, "verify draft reply\n(fail: replan once, then rewrite)")
 
     cylinder(ax, 11.0, 5.9, 1.5, 1.6, "Memory\n(state, notes)")
     line(ax, [(8.1, 7.15), (11.0, 7.15)])
@@ -100,33 +102,33 @@ def main():
     label(ax, 14.2, 5.75, "updated state / summary")
 
     # second level: the subagents. The router picks one, the agent's code runs it, results come back up
-    component(ax, 1.4, 2.6, 2.2, 1.3, "Retriever")
-    line(ax, [(6.1, 5.6), (6.1, 4.9), (2.0, 4.9), (2.0, 3.9)])            # agent -> retriever
-    label(ax, 4.0, 5.15, "activity request, nothing found yet")
-    line(ax, [(3.0, 3.9), (3.0, 4.6), (6.35, 4.6), (6.35, 5.6)])          # retriever -> agent
-    label(ax, 4.6, 4.35, "found activities")
+    component(ax, 2.4, 3.1, 2.0, 1.0, "Retriever")
+    line(ax, [(6.1, 5.6), (6.1, 4.9), (2.9, 4.9), (2.9, 4.1)])            # agent -> retriever
+    label(ax, 4.2, 5.15, "activity request, nothing found yet")
+    line(ax, [(3.9, 4.1), (3.9, 4.6), (6.35, 4.6), (6.35, 5.6)])          # retriever -> agent
+    label(ax, 5.0, 4.35, "found activities")
 
-    component(ax, 5.9, 2.6, 2.2, 1.3, "Recommender")
-    line(ax, [(6.75, 5.6), (6.75, 3.9)])                                  # agent -> recommender
-    label(ax, 6.65, 4.25, "rank", ha="right")
-    line(ax, [(7.25, 3.9), (7.25, 5.6)])                                  # recommender -> agent
-    label(ax, 7.35, 4.25, "ranked", ha="left")
+    component(ax, 5.9, 3.1, 2.2, 1.0, "Recommender")
+    line(ax, [(6.75, 5.6), (6.75, 4.1)])                                  # agent -> recommender
+    label(ax, 6.65, 4.35, "rank", ha="right")
+    line(ax, [(7.25, 4.1), (7.25, 5.6)])                                  # recommender -> agent
+    label(ax, 7.35, 4.35, "ranked", ha="left")
 
-    component(ax, 8.9, 2.6, 1.9, 1.3, "Scheduler")
-    line(ax, [(7.85, 5.6), (7.85, 4.9), (10.4, 4.9), (10.4, 3.9)])        # agent -> scheduler
+    component(ax, 8.9, 3.1, 1.9, 1.0, "Scheduler")
+    line(ax, [(7.85, 5.6), (7.85, 4.9), (10.4, 4.9), (10.4, 4.1)])        # agent -> scheduler
     label(ax, 9.25, 5.1, "activities found, plan needed")
-    line(ax, [(9.5, 3.9), (9.5, 4.6), (7.6, 4.6), (7.6, 5.6)])            # scheduler -> agent
-    label(ax, 9.4, 4.25, "candidate plans", ha="right")
+    line(ax, [(9.5, 4.1), (9.5, 4.6), (7.6, 4.6), (7.6, 5.6)])            # scheduler -> agent
+    label(ax, 9.4, 4.35, "candidate plans", ha="right")
 
     # actions after the student approves, and the data the subagents use
-    cylinder(ax, 11.7, 2.55, 1.7, 1.35, "Calendar +\nregistration")
-    line(ax, [(8.0, 5.6), (8.0, 5.3), (12.55, 5.3), (12.55, 3.9)])        # agent -> calendar
-    label(ax, 12.65, 4.6, "approved plan", ha="left")
-    line(ax, [(11.7, 3.25), (10.8, 3.25)])
-    label(ax, 11.25, 3.55, "busy time")
-    cylinder(ax, 1.8, 0.45, 1.4, 1.25, "Events +\nclubs DB")
-    line(ax, [(2.5, 2.6), (2.5, 1.7)])
-    label(ax, 2.6, 2.15, "search", ha="left")
+    cylinder(ax, 11.7, 3.0, 1.7, 1.2, "Calendar +\nregistration")
+    line(ax, [(8.0, 5.6), (8.0, 5.3), (12.55, 5.3), (12.55, 4.2)])        # agent -> calendar
+    label(ax, 12.65, 4.75, "approved plan", ha="left")
+    line(ax, [(11.7, 3.6), (10.8, 3.6)])
+    label(ax, 11.25, 3.85, "busy time")
+    cylinder(ax, 0.3, 3.0, 1.4, 1.2, "Events +\nclubs DB")              # beside the retriever (shorter figure)
+    line(ax, [(2.4, 3.6), (1.7, 3.6)])
+    label(ax, 2.05, 3.85, "search")
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(OUT, dpi=200, facecolor="white", bbox_inches="tight")

@@ -1,6 +1,8 @@
 # Early Testing Results
 
-Run on 2026-10-27 with `python -m eval.early_eval`. Raw per-run output (picks, grades, model replies, tool calls, cost) is in `eval/early-results.json`.
+> **Historical.** This is the first test of the benchmark idea (2026-10-27), before the agent, fixtures and eval in this repo existed. It shaped the later design (see Next steps), but it is not the final eval. The paper's results are 3-trial run C2 (`README.md`, Reproduce the results, and `docs/agent.md`, Results).
+
+Run on 2026-10-27 with `python -m eval.early.early_eval`. Raw per-run output (picks, grades, model replies, tool calls, cost) is in `eval/early/early-results.json`.
 
 ## Setup
 
@@ -58,17 +60,23 @@ Both LLM systems used the newer information in the conversation history: chamber
 * Hard constraints the database doesn't record (cost, alcohol, in-person format, weekly caps) are not checked.
 * Only Tasks 1 and 2 are covered. The others need a simulated calendar tool.
 
-## Next steps
+## Next steps (and what came of them)
 
 1. **Get club meeting times** (from club websites via web fetch, or hand-curated for the benchmark week) so club recommendations can be checked against the schedule. This is the main blocker for Task 2.
+   *Outcome:* still open for real data. The eval sidesteps it: `one-schedule` now requires an event (`is_event`), and fixture clubs are only accepted where the task allows a club (`club_or_fitting_event`).
 2. **Decide whether Task 2 should also require an interest match.** Without it, irrelevant picks pass.
+   *Outcome:* done. Every task now checks `interest` against the fixture's answer key (`eval/benchmark-tasks.json`).
 3. **Fill `known_good_activities` in each profile** from this snapshot, so grading can use hand-checked answers in place of keyword matching.
+   *Outcome:* replaced by one small synthetic fixture per task with a hand-written answer key (`eval/fixtures/`), frozen before any run. Keyword matching was dropped (`docs/design-decisions.md`, Why relevance is not scored on real data).
 4. **Run 3+ trials per run** once the above is fixed, for pass^k.
+   *Outcome:* done. The eval runs 3 trials per agent per instance and reports pass^3.
 
 ## Reproducing
 
 ```bash
-python -m eval.early_eval --systems rule          # free
-python -m eval.early_eval                          # all three, needs ANTHROPIC_API_KEY (~$2.25)
-python -m eval.early_eval --resume                 # continue an interrupted run
+python -m eval.early.early_eval --systems rule    # free
+python -m eval.early.early_eval                    # all three, needs ANTHROPIC_API_KEY (~$2.25)
+python -m eval.early.early_eval --resume           # continue an interrupted run
 ```
+
+The early test used `data/snapshot-2026-10-27.db` (no longer in the repo, the later snapshot is `data/snapshot-2026-11-11.db`) and the `anthropic` SDK (`pip install anthropic`, not in `requirements.txt`). The raw results above are kept in `eval/early/early-results.json`.

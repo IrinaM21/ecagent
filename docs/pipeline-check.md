@@ -4,11 +4,13 @@ Run on 2026-11-11 with `python -m eval.pipeline_check`. Raw per-trial records (s
 
 This checks that the whole eval pipeline works (every fixture, every task's checks, every agent/ablation) before the real eval. It is **not eval results**: one trial per agent/ablation per eval_instance (so pass^1, not pass^3), on draft (not frozen) fixtures, with no manual grading.
 
+> This page is the **first batch** (2026-11-11). The fixes it led to were checked in later batches 2-5 (2026-11-12 to 2026-12-07, same file), compared in `docs/agent.md` (Results, Pipeline check). The paper's results are 3-trial run C2 (`README.md`, Reproduce the results).
+
 ## Setup
 
 **Eval_instances:** all 36 (profile, task) pairs from `eval/benchmark-tasks.json` (10 tasks, 1-5 profiles each). One trial per agent/ablation: 108 trials.
 
-**Environment:** each task's fixture database (`data/fixtures/<task>.db`, 12-25 synthetic events and 2-9 clubs, week of Nov 16-22, 2026), "today" pinned to Monday, Nov 16. Web search off for every agent. Fresh agent, simulated calendar and simulated registration per trial (`multi-step`: the first registration attempt fails on purpose).
+**Environment:** each task's fixture database (`data/fixtures/<task>.db`, 14-25 synthetic events and 2-9 clubs, week of Nov 16-22, 2026), "today" pinned to Monday, Nov 16. Web search off for every agent. Fresh agent, simulated calendar and simulated registration per trial (`multi-step`: the first registration attempt fails on purpose).
 
 **Agents/ablations:** `full_agent`, `no_compact`, `single_pass` (`docs/agent.md`, Experimental Setup), all `claude-sonnet-4-6`.
 

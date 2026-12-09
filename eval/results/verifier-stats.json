@@ -1,0 +1,68 @@
+{
+ "2026-12-08T02:13:22": {
+  "full_agent": {
+   "trials": 108,
+   "drafts": 329,
+   "rejected": 286,
+   "replans": 155,
+   "trials_replanned": 103,
+   "failed_checks": {
+    "grounded": 231,
+    "request": 188
+   },
+   "rejected_with_unparseable_check": 4,
+   "rejected_only_unparseable": 0,
+   "request_asked_approval_first": 55,
+   "rejection_rate": 0.869
+  },
+  "no_compact": {
+   "trials": 108,
+   "drafts": 328,
+   "rejected": 294,
+   "replans": 154,
+   "trials_replanned": 103,
+   "failed_checks": {
+    "request": 173,
+    "grounded": 246,
+    "interests": 12
+   },
+   "rejected_with_unparseable_check": 4,
+   "rejected_only_unparseable": 4,
+   "request_asked_approval_first": 49,
+   "rejection_rate": 0.896
+  }
+ },
+ "2026-12-08T04:22:53": {
+  "full_agent": {
+   "trials": 108,
+   "drafts": 300,
+   "rejected": 238,
+   "replans": 126,
+   "trials_replanned": 99,
+   "failed_checks": {
+    "grounded": 202,
+    "request": 156
+   },
+   "rejected_with_unparseable_check": 38,
+   "rejected_only_unparseable": 18,
+   "request_asked_approval_first": 44,
+   "rejection_rate": 0.793
+  },
+  "no_compact": {
+   "trials": 108,
+   "drafts": 319,
+   "rejected": 272,
+   "replans": 145,
+   "trials_replanned": 103,
+   "failed_checks": {
+    "request": 197,
+    "grounded": 235,
+    "interests": 16
+   },
+   "rejected_with_unparseable_check": 31,
+   "rejected_only_unparseable": 13,
+   "request_asked_approval_first": 50,
+   "rejection_rate": 0.853
+  }
+ }
+}
